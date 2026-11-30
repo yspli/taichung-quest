@@ -8,7 +8,7 @@
   },
   "world": {
     "width": 353,
-    "height": 256,
+    "height": 262,
     "homeWorld": [
       344,
       87
@@ -23,7 +23,7 @@
           0,
           104,
           350,
-          113
+          119
         ],
         "axis": "h",
         "id": "taiwan"
@@ -93,7 +93,7 @@
           112,
           40,
           119,
-          220
+          226
         ],
         "axis": "v",
         "id": "wenxin"
@@ -119,9 +119,9 @@
         },
         "bounds": [
           12,
-          144,
+          150,
           17,
-          149
+          155
         ],
         "axis": "h",
         "id": "shizheng"
@@ -133,9 +133,9 @@
         },
         "bounds": [
           39,
-          144,
+          150,
           118,
-          149
+          155
         ],
         "axis": "h",
         "id": "shizheng"
@@ -147,9 +147,9 @@
         },
         "bounds": [
           12,
-          162,
+          168,
           170,
-          167
+          173
         ],
         "axis": "h",
         "id": "gongyi"
@@ -161,9 +161,9 @@
         },
         "bounds": [
           165,
-          142,
+          148,
           170,
-          167
+          173
         ],
         "axis": "v",
         "id": "gongyi"
@@ -175,9 +175,9 @@
         },
         "bounds": [
           165,
-          142,
+          148,
           256,
-          147
+          153
         ],
         "axis": "h",
         "id": "gongyi"
@@ -189,9 +189,9 @@
         },
         "bounds": [
           251,
-          142,
+          148,
           347,
-          147
+          153
         ],
         "axis": "h",
         "id": "minquan"
@@ -203,9 +203,9 @@
         },
         "bounds": [
           268,
-          125,
+          131,
           346,
-          128
+          134
         ],
         "axis": "h",
         "id": "zhongshan"
@@ -217,9 +217,9 @@
         },
         "bounds": [
           6,
-          188,
+          194,
           256,
-          193
+          199
         ],
         "axis": "h",
         "id": "wuquanw"
@@ -231,9 +231,9 @@
         },
         "bounds": [
           12,
-          214,
+          220,
           118,
-          219
+          225
         ],
         "axis": "h",
         "id": "nantun"
@@ -245,9 +245,9 @@
         },
         "bounds": [
           279,
-          170,
+          176,
           347,
-          175
+          181
         ],
         "axis": "h",
         "id": "fuxing_s"
@@ -261,7 +261,7 @@
           12,
           60,
           17,
-          219
+          225
         ],
         "axis": "v",
         "id": "liming"
@@ -289,7 +289,7 @@
           39,
           12,
           44,
-          167
+          173
         ],
         "axis": "v",
         "id": "henan"
@@ -301,9 +301,9 @@
         },
         "bounds": [
           40,
-          163,
+          169,
           43,
-          218
+          224
         ],
         "axis": "v",
         "id": "wanhe"
@@ -317,7 +317,7 @@
           88,
           89,
           93,
-          193
+          199
         ],
         "axis": "v",
         "id": "huizhong"
@@ -331,7 +331,7 @@
           135,
           106,
           140,
-          193
+          199
         ],
         "axis": "v",
         "id": "dadun"
@@ -345,7 +345,7 @@
           165,
           41,
           170,
-          193
+          199
         ],
         "axis": "v",
         "id": "zhongming"
@@ -359,7 +359,7 @@
           185,
           106,
           190,
-          193
+          199
         ],
         "axis": "v",
         "id": "meicun"
@@ -373,7 +373,7 @@
           235,
           60,
           240,
-          147
+          153
         ],
         "axis": "v",
         "id": "yingcai"
@@ -387,7 +387,7 @@
           251,
           41,
           256,
-          193
+          199
         ],
         "axis": "v",
         "id": "wuquan"
@@ -401,7 +401,7 @@
           279,
           41,
           284,
-          175
+          181
         ],
         "axis": "v",
         "id": "sanmin"
@@ -415,7 +415,7 @@
           317,
           41,
           322,
-          111
+          117
         ],
         "axis": "v",
         "id": "shuangshi"
@@ -429,7 +429,7 @@
           343,
           107,
           346,
-          174
+          180
         ],
         "axis": "v",
         "id": "jianguo"
@@ -455,9 +455,9 @@
         },
         "bounds": [
           13,
-          126,
+          132,
           92,
-          129
+          135
         ],
         "axis": "h",
         "id": "n7"
@@ -471,7 +471,7 @@
           64,
           61,
           67,
-          166
+          172
         ],
         "axis": "v",
         "id": "huilai"
@@ -485,7 +485,7 @@
           303,
           105,
           306,
-          174
+          180
         ],
         "axis": "v"
       },
@@ -496,9 +496,9 @@
         },
         "bounds": [
           280,
-          159,
+          165,
           345,
-          162
+          168
         ],
         "axis": "h"
       },
@@ -535,9 +535,9 @@
         },
         "bounds": [
           186,
-          125,
+          131,
           206,
-          128
+          134
         ],
         "axis": "h"
       },
@@ -548,9 +548,9 @@
         },
         "bounds": [
           186,
-          159,
+          165,
           255,
-          162
+          168
         ],
         "axis": "h"
       },
@@ -561,9 +561,9 @@
         },
         "bounds": [
           236,
-          125,
+          131,
           271,
-          128
+          134
         ],
         "axis": "h"
       },
@@ -589,7 +589,7 @@
           135,
           61,
           140,
-          112
+          118
         ],
         "axis": "v"
       },
@@ -613,9 +613,9 @@
         },
         "bounds": [
           64,
-          163,
+          169,
           67,
-          245
+          251
         ],
         "axis": "v"
       },
@@ -626,9 +626,9 @@
         },
         "bounds": [
           88,
-          189,
+          195,
           93,
-          218
+          224
         ],
         "axis": "v"
       },
@@ -639,9 +639,9 @@
         },
         "bounds": [
           40,
-          215,
+          221,
           43,
-          245
+          251
         ],
         "axis": "v"
       },
@@ -733,7 +733,7 @@
         },
         "tile": [
           62,
-          114
+          120
         ]
       },
       {
@@ -753,7 +753,7 @@
         },
         "tile": [
           205,
-          139
+          145
         ]
       },
       {
@@ -763,7 +763,7 @@
         },
         "tile": [
           294,
-          134
+          140
         ]
       },
       {
@@ -773,7 +773,7 @@
         },
         "tile": [
           59,
-          203
+          209
         ]
       }
     ]
@@ -844,7 +844,7 @@
       "nativeMapName": "TaichungBlvdXitunC1",
       "layoutId": "LAYOUT_TAICHUNG_BLVD_XITUN_C_1",
       "width": 33,
-      "height": 46,
+      "height": 49,
       "registration": "registered-source",
       "kind": "exterior",
       "projection": "local-plus-world-origin",
@@ -860,7 +860,7 @@
         8,
         62,
         41,
-        108
+        111
       ]
     },
     "43:28": {
@@ -872,7 +872,7 @@
       "nativeMapName": "TaichungBlvdMapleGarden",
       "layoutId": "LAYOUT_TAICHUNG_BLVD_MAPLE_GARDEN",
       "width": 33,
-      "height": 19,
+      "height": 22,
       "registration": "registered-source",
       "kind": "exterior",
       "projection": "local-plus-world-origin",
@@ -882,13 +882,13 @@
       },
       "worldOrigin": [
         8,
-        108
+        111
       ],
       "worldRect": [
         8,
-        108,
+        111,
         41,
-        127
+        133
       ]
     },
     "43:29": {
@@ -910,13 +910,13 @@
       },
       "worldOrigin": [
         8,
-        127
+        133
       ],
       "worldRect": [
         8,
-        127,
+        133,
         41,
-        146
+        152
       ]
     },
     "43:30": {
@@ -938,16 +938,16 @@
       },
       "worldOrigin": [
         8,
-        146
+        152
       ],
       "worldRect": [
         8,
-        146,
+        152,
         41,
-        190
+        196
       ],
       "districtBefore": {
-        "y": 167,
+        "y": 173,
         "name": {
           "en": "Xitun",
           "zh": "西屯"
@@ -973,13 +973,13 @@
       },
       "worldOrigin": [
         8,
-        190
+        196
       ],
       "worldRect": [
         8,
-        190,
+        196,
         41,
-        216
+        222
       ]
     },
     "43:32": {
@@ -1001,13 +1001,13 @@
       },
       "worldOrigin": [
         8,
-        216
+        222
       ],
       "worldRect": [
         8,
-        216,
+        222,
         41,
-        246
+        252
       ]
     },
     "43:33": {
@@ -1075,7 +1075,7 @@
       "nativeMapName": "TaichungBlvdXitunC2",
       "layoutId": "LAYOUT_TAICHUNG_BLVD_XITUN_C_2",
       "width": 49,
-      "height": 46,
+      "height": 49,
       "registration": "registered-source",
       "kind": "exterior",
       "projection": "local-plus-world-origin",
@@ -1091,7 +1091,7 @@
         41,
         62,
         90,
-        108
+        111
       ]
     },
     "43:36": {
@@ -1103,7 +1103,7 @@
       "nativeMapName": "TaichungBlvdXitunD2",
       "layoutId": "LAYOUT_TAICHUNG_BLVD_XITUN_D_2",
       "width": 49,
-      "height": 19,
+      "height": 22,
       "registration": "registered-source",
       "kind": "exterior",
       "projection": "local-plus-world-origin",
@@ -1113,13 +1113,13 @@
       },
       "worldOrigin": [
         41,
-        108
+        111
       ],
       "worldRect": [
         41,
-        108,
+        111,
         90,
-        127
+        133
       ]
     },
     "43:37": {
@@ -1141,13 +1141,13 @@
       },
       "worldOrigin": [
         41,
-        127
+        133
       ],
       "worldRect": [
         41,
-        127,
+        133,
         90,
-        146
+        152
       ]
     },
     "43:38": {
@@ -1169,16 +1169,16 @@
       },
       "worldOrigin": [
         41,
-        146
+        152
       ],
       "worldRect": [
         41,
-        146,
+        152,
         90,
-        190
+        196
       ],
       "districtBefore": {
-        "y": 167,
+        "y": 173,
         "name": {
           "en": "Xitun",
           "zh": "西屯"
@@ -1204,13 +1204,13 @@
       },
       "worldOrigin": [
         41,
-        190
+        196
       ],
       "worldRect": [
         41,
-        190,
+        196,
         90,
-        216
+        222
       ]
     },
     "43:40": {
@@ -1232,13 +1232,13 @@
       },
       "worldOrigin": [
         41,
-        216
+        222
       ],
       "worldRect": [
         41,
-        216,
+        222,
         90,
-        246
+        252
       ]
     },
     "43:41": {
@@ -1306,7 +1306,7 @@
       "nativeMapName": "TaichungBlvdXitunC3",
       "layoutId": "LAYOUT_TAICHUNG_BLVD_XITUN_C_3",
       "width": 25,
-      "height": 46,
+      "height": 49,
       "registration": "registered-source",
       "kind": "exterior",
       "projection": "local-plus-world-origin",
@@ -1322,7 +1322,7 @@
         90,
         62,
         115,
-        108
+        111
       ]
     },
     "43:44": {
@@ -1334,7 +1334,7 @@
       "nativeMapName": "TaichungBlvdCityHall",
       "layoutId": "LAYOUT_TAICHUNG_BLVD_CITY_HALL",
       "width": 25,
-      "height": 19,
+      "height": 23,
       "registration": "registered-source",
       "kind": "exterior",
       "projection": "local-plus-world-origin",
@@ -1344,13 +1344,13 @@
       },
       "worldOrigin": [
         90,
-        108
+        111
       ],
       "worldRect": [
         90,
-        108,
+        111,
         115,
-        127
+        134
       ]
     },
     "43:45": {
@@ -1362,7 +1362,7 @@
       "nativeMapName": "TaichungBlvdXitunE3",
       "layoutId": "LAYOUT_TAICHUNG_BLVD_XITUN_E_3",
       "width": 25,
-      "height": 19,
+      "height": 18,
       "registration": "registered-source",
       "kind": "exterior",
       "projection": "local-plus-world-origin",
@@ -1372,13 +1372,13 @@
       },
       "worldOrigin": [
         90,
-        127
+        134
       ],
       "worldRect": [
         90,
-        127,
+        134,
         115,
-        146
+        152
       ]
     },
     "43:46": {
@@ -1400,16 +1400,16 @@
       },
       "worldOrigin": [
         90,
-        146
+        152
       ],
       "worldRect": [
         90,
-        146,
+        152,
         115,
-        190
+        196
       ],
       "districtBefore": {
-        "y": 167,
+        "y": 173,
         "name": {
           "en": "Xitun",
           "zh": "西屯"
@@ -1435,13 +1435,13 @@
       },
       "worldOrigin": [
         90,
-        190
+        196
       ],
       "worldRect": [
         90,
-        190,
+        196,
         115,
-        216
+        222
       ]
     },
     "43:48": {
@@ -1463,13 +1463,13 @@
       },
       "worldOrigin": [
         90,
-        216
+        222
       ],
       "worldRect": [
         90,
-        216,
+        222,
         115,
-        246
+        252
       ]
     },
     "43:49": {
@@ -1509,7 +1509,7 @@
       "nativeMapName": "TaichungBlvdDadunC4",
       "layoutId": "LAYOUT_TAICHUNG_BLVD_DADUN_C_4",
       "width": 22,
-      "height": 46,
+      "height": 49,
       "registration": "registered-source",
       "kind": "exterior",
       "projection": "local-plus-world-origin",
@@ -1525,7 +1525,7 @@
         115,
         62,
         137,
-        108
+        111
       ]
     },
     "43:51": {
@@ -1537,7 +1537,7 @@
       "nativeMapName": "TaichungBlvdDadunD4",
       "layoutId": "LAYOUT_TAICHUNG_BLVD_DADUN_D_4",
       "width": 22,
-      "height": 38,
+      "height": 41,
       "registration": "registered-source",
       "kind": "exterior",
       "projection": "local-plus-world-origin",
@@ -1547,13 +1547,13 @@
       },
       "worldOrigin": [
         115,
-        108
+        111
       ],
       "worldRect": [
         115,
-        108,
+        111,
         137,
-        146
+        152
       ]
     },
     "43:52": {
@@ -1575,13 +1575,13 @@
       },
       "worldOrigin": [
         115,
-        146
+        152
       ],
       "worldRect": [
         115,
-        146,
+        152,
         137,
-        216
+        222
       ]
     },
     "43:53": {
@@ -1621,7 +1621,7 @@
       "nativeMapName": "TaichungBlvdDadunC5",
       "layoutId": "LAYOUT_TAICHUNG_BLVD_DADUN_C_5",
       "width": 30,
-      "height": 46,
+      "height": 49,
       "registration": "registered-source",
       "kind": "exterior",
       "projection": "local-plus-world-origin",
@@ -1637,7 +1637,7 @@
         137,
         62,
         167,
-        108
+        111
       ]
     },
     "43:55": {
@@ -1649,7 +1649,7 @@
       "nativeMapName": "TaichungBlvdJingming1stStreet",
       "layoutId": "LAYOUT_TAICHUNG_BLVD_JINGMING_1ST_STREET",
       "width": 30,
-      "height": 38,
+      "height": 41,
       "registration": "registered-source",
       "kind": "exterior",
       "projection": "local-plus-world-origin",
@@ -1659,13 +1659,13 @@
       },
       "worldOrigin": [
         137,
-        108
+        111
       ],
       "worldRect": [
         137,
-        108,
+        111,
         167,
-        146
+        152
       ]
     },
     "43:56": {
@@ -1687,13 +1687,13 @@
       },
       "worldOrigin": [
         137,
-        146
+        152
       ],
       "worldRect": [
         137,
-        146,
+        152,
         167,
-        216
+        222
       ]
     },
     "43:57": {
@@ -1733,7 +1733,7 @@
       "nativeMapName": "TaichungBlvdScienceMuseum",
       "layoutId": "LAYOUT_TAICHUNG_BLVD_SCIENCE_MUSEUM",
       "width": 42,
-      "height": 46,
+      "height": 49,
       "registration": "registered-source",
       "kind": "exterior",
       "projection": "local-plus-world-origin",
@@ -1749,7 +1749,7 @@
         167,
         62,
         209,
-        108
+        111
       ]
     },
     "43:59": {
@@ -1761,7 +1761,7 @@
       "nativeMapName": "TaichungBlvdWestD6",
       "layoutId": "LAYOUT_TAICHUNG_BLVD_WEST_D_6",
       "width": 42,
-      "height": 38,
+      "height": 41,
       "registration": "registered-source",
       "kind": "exterior",
       "projection": "local-plus-world-origin",
@@ -1771,13 +1771,13 @@
       },
       "worldOrigin": [
         167,
-        108
+        111
       ],
       "worldRect": [
         167,
-        108,
+        111,
         209,
-        146
+        152
       ]
     },
     "43:60": {
@@ -1799,13 +1799,13 @@
       },
       "worldOrigin": [
         167,
-        146
+        152
       ],
       "worldRect": [
         167,
-        146,
+        152,
         209,
-        216
+        222
       ]
     },
     "43:61": {
@@ -1845,7 +1845,7 @@
       "nativeMapName": "TaichungBlvdBotanicalGarden",
       "layoutId": "LAYOUT_TAICHUNG_BLVD_BOTANICAL_GARDEN",
       "width": 44,
-      "height": 46,
+      "height": 49,
       "registration": "registered-source",
       "kind": "exterior",
       "projection": "local-plus-world-origin",
@@ -1861,7 +1861,7 @@
         209,
         62,
         253,
-        108
+        111
       ]
     },
     "43:63": {
@@ -1873,7 +1873,7 @@
       "nativeMapName": "TaichungBlvdGreenwayCivicSquare",
       "layoutId": "LAYOUT_TAICHUNG_BLVD_GREENWAY_CIVIC_SQUARE",
       "width": 44,
-      "height": 38,
+      "height": 41,
       "registration": "registered-source",
       "kind": "exterior",
       "projection": "local-plus-world-origin",
@@ -1883,13 +1883,13 @@
       },
       "worldOrigin": [
         209,
-        108
+        111
       ],
       "worldRect": [
         209,
-        108,
+        111,
         253,
-        146
+        152
       ]
     },
     "43:64": {
@@ -1911,13 +1911,13 @@
       },
       "worldOrigin": [
         209,
-        146
+        152
       ],
       "worldRect": [
         209,
-        146,
+        152,
         253,
-        216
+        222
       ]
     },
     "43:65": {
@@ -1957,7 +1957,7 @@
       "nativeMapName": "TaichungBlvdOldCityC8",
       "layoutId": "LAYOUT_TAICHUNG_BLVD_OLD_CITY_C_8",
       "width": 28,
-      "height": 46,
+      "height": 49,
       "registration": "registered-source",
       "kind": "exterior",
       "projection": "local-plus-world-origin",
@@ -1973,7 +1973,7 @@
         253,
         62,
         281,
-        108
+        111
       ]
     },
     "43:67": {
@@ -1985,7 +1985,7 @@
       "nativeMapName": "TaichungBlvdSecondMarket",
       "layoutId": "LAYOUT_TAICHUNG_BLVD_SECOND_MARKET",
       "width": 28,
-      "height": 38,
+      "height": 41,
       "registration": "registered-source",
       "kind": "exterior",
       "projection": "local-plus-world-origin",
@@ -1995,13 +1995,13 @@
       },
       "worldOrigin": [
         253,
-        108
+        111
       ],
       "worldRect": [
         253,
-        108,
+        111,
         281,
-        146
+        152
       ]
     },
     "43:68": {
@@ -2023,13 +2023,13 @@
       },
       "worldOrigin": [
         253,
-        146
+        152
       ],
       "worldRect": [
         253,
-        146,
+        152,
         281,
-        216
+        222
       ]
     },
     "43:69": {
@@ -2069,7 +2069,7 @@
       "nativeMapName": "TaichungBlvdPark",
       "layoutId": "LAYOUT_TAICHUNG_BLVD_PARK",
       "width": 38,
-      "height": 46,
+      "height": 49,
       "registration": "registered-source",
       "kind": "exterior",
       "projection": "local-plus-world-origin",
@@ -2085,7 +2085,7 @@
         281,
         62,
         319,
-        108
+        111
       ]
     },
     "43:71": {
@@ -2097,7 +2097,7 @@
       "nativeMapName": "TaichungBlvdPrefecturalHall",
       "layoutId": "LAYOUT_TAICHUNG_BLVD_PREFECTURAL_HALL",
       "width": 23,
-      "height": 38,
+      "height": 41,
       "registration": "registered-source",
       "kind": "exterior",
       "projection": "local-plus-world-origin",
@@ -2107,13 +2107,13 @@
       },
       "worldOrigin": [
         281,
-        108
+        111
       ],
       "worldRect": [
         281,
-        108,
+        111,
         304,
-        146
+        152
       ]
     },
     "43:72": {
@@ -2125,7 +2125,7 @@
       "nativeMapName": "TaichungBlvdMiyahara",
       "layoutId": "LAYOUT_TAICHUNG_BLVD_MIYAHARA",
       "width": 22,
-      "height": 38,
+      "height": 41,
       "registration": "registered-source",
       "kind": "exterior",
       "projection": "local-plus-world-origin",
@@ -2135,13 +2135,13 @@
       },
       "worldOrigin": [
         304,
-        108
+        111
       ],
       "worldRect": [
         304,
-        108,
+        111,
         326,
-        146
+        152
       ]
     },
     "43:73": {
@@ -2163,13 +2163,13 @@
       },
       "worldOrigin": [
         281,
-        146
+        152
       ],
       "worldRect": [
         281,
-        146,
+        152,
         304,
-        216
+        222
       ]
     },
     "43:74": {
@@ -2191,13 +2191,13 @@
       },
       "worldOrigin": [
         304,
-        146
+        152
       ],
       "worldRect": [
         304,
-        146,
+        152,
         326,
-        216
+        222
       ]
     },
     "43:75": {
@@ -2237,7 +2237,7 @@
       "nativeMapName": "TaichungBlvdOldStation",
       "layoutId": "LAYOUT_TAICHUNG_BLVD_OLD_STATION",
       "width": 28,
-      "height": 46,
+      "height": 49,
       "registration": "registered-source",
       "kind": "exterior",
       "projection": "local-plus-world-origin",
@@ -2253,7 +2253,7 @@
         319,
         62,
         347,
-        108
+        111
       ]
     },
     "43:77": {
@@ -2265,7 +2265,7 @@
       "nativeMapName": "TaichungBlvdOldCityD12",
       "layoutId": "LAYOUT_TAICHUNG_BLVD_OLD_CITY_D_12",
       "width": 21,
-      "height": 38,
+      "height": 41,
       "registration": "registered-source",
       "kind": "exterior",
       "projection": "local-plus-world-origin",
@@ -2275,13 +2275,13 @@
       },
       "worldOrigin": [
         326,
-        108
+        111
       ],
       "worldRect": [
         326,
-        108,
+        111,
         347,
-        146
+        152
       ]
     },
     "43:78": {
@@ -2303,13 +2303,13 @@
       },
       "worldOrigin": [
         326,
-        146
+        152
       ],
       "worldRect": [
         326,
-        146,
+        152,
         347,
-        216
+        222
       ]
     },
     "43:3": {
@@ -2377,7 +2377,7 @@
       "parentMarkerId": "miyahara",
       "parentEntranceWorld": [
         320,
-        124
+        130
       ],
       "indoorLabel": {
         "en": "Indoors",
@@ -2425,7 +2425,7 @@
       "parentMarkerId": "calligraphy-greenway",
       "parentEntranceWorld": [
         218,
-        124
+        130
       ],
       "indoorLabel": {
         "en": "Indoors",
@@ -2473,7 +2473,7 @@
       "parentMarkerId": "fine-arts-museum",
       "parentEntranceWorld": [
         209,
-        179
+        185
       ],
       "indoorLabel": {
         "en": "Indoors",
@@ -2521,7 +2521,7 @@
       "parentMarkerId": "wanhe-temple",
       "parentEntranceWorld": [
         49,
-        205
+        211
       ],
       "indoorLabel": {
         "en": "Indoors",
@@ -2545,7 +2545,7 @@
       "parentMarkerId": "taichung-theater",
       "parentEntranceWorld": [
         53,
-        139
+        145
       ],
       "indoorLabel": {
         "en": "Indoors",
@@ -2569,7 +2569,7 @@
       "parentMarkerId": "maple-garden",
       "parentEntranceWorld": [
         27,
-        123
+        129
       ],
       "indoorLabel": {
         "en": "Indoors",
@@ -2593,7 +2593,7 @@
       "parentMarkerId": "wenchang-temple",
       "parentEntranceWorld": [
         34,
-        205
+        211
       ],
       "indoorLabel": {
         "en": "Indoors",
@@ -2617,7 +2617,7 @@
       "parentMarkerId": "shen-ji-new-village",
       "parentEntranceWorld": [
         196,
-        157
+        163
       ],
       "indoorLabel": {
         "en": "Indoors",
@@ -2695,11 +2695,11 @@
       "kind": "landmark-gym",
       "world": [
         320,
-        124
+        130
       ],
       "localEntrance": [
         16,
-        16
+        19
       ],
       "exteriorMapId": "MAP_TAICHUNG_BLVD_MIYAHARA",
       "exteriorNativeKey": "43:72"
@@ -2731,11 +2731,11 @@
       "kind": "landmark-gym",
       "world": [
         218,
-        124
+        130
       ],
       "localEntrance": [
         9,
-        16
+        19
       ],
       "exteriorMapId": "MAP_TAICHUNG_BLVD_GREENWAY_CIVIC_SQUARE",
       "exteriorNativeKey": "43:63"
@@ -2767,7 +2767,7 @@
       "kind": "landmark-gym",
       "world": [
         209,
-        179
+        185
       ],
       "localEntrance": [
         0,
@@ -2803,7 +2803,7 @@
       "kind": "landmark-gym",
       "world": [
         49,
-        205
+        211
       ],
       "localEntrance": [
         8,
@@ -2821,7 +2821,7 @@
       "kind": "landmark-gym",
       "world": [
         53,
-        139
+        145
       ],
       "localEntrance": [
         12,
@@ -2839,11 +2839,11 @@
       "kind": "landmark",
       "world": [
         27,
-        123
+        129
       ],
       "localEntrance": [
         19,
-        15
+        18
       ],
       "exteriorMapId": "MAP_TAICHUNG_BLVD_MAPLE_GARDEN",
       "exteriorNativeKey": "43:28",
@@ -2852,12 +2852,12 @@
         "script": "TaichungCity_Sign_MapleGarden",
         "world": [
           25,
-          124
+          130
         ],
         "nativeKey": "43:28",
         "local": [
           17,
-          16
+          19
         ]
       }
     },
@@ -2870,7 +2870,7 @@
       "kind": "landmark",
       "world": [
         34,
-        205
+        211
       ],
       "localEntrance": [
         26,
@@ -2920,7 +2920,7 @@
       "kind": "landmark",
       "world": [
         196,
-        157
+        163
       ],
       "localEntrance": [
         29,
@@ -2933,7 +2933,7 @@
         "script": "TaichungLandmark_ShenJi",
         "world": [
           194,
-          158
+          164
         ],
         "nativeKey": "43:60",
         "local": [
@@ -2982,11 +2982,11 @@
       "kind": "landmark",
       "world": [
         291,
-        140
+        146
       ],
       "localEntrance": [
         10,
-        32
+        35
       ],
       "exteriorMapId": "MAP_TAICHUNG_BLVD_PREFECTURAL_HALL",
       "exteriorNativeKey": "43:71",
@@ -2995,12 +2995,12 @@
         "script": "TaichungCity_Sign_PrefecturalHall",
         "world": [
           291,
-          140
+          146
         ],
         "nativeKey": "43:71",
         "local": [
           10,
-          32
+          35
         ]
       }
     },
@@ -3013,11 +3013,11 @@
       "kind": "landmark",
       "world": [
         270,
-        123
+        129
       ],
       "localEntrance": [
         17,
-        15
+        18
       ],
       "exteriorMapId": "MAP_TAICHUNG_BLVD_SECOND_MARKET",
       "exteriorNativeKey": "43:67",
@@ -3026,12 +3026,12 @@
         "script": "TaichungCity_Sign_SecondMarket",
         "world": [
           270,
-          123
+          129
         ],
         "nativeKey": "43:67",
         "local": [
           17,
-          15
+          18
         ]
       }
     },
@@ -3044,7 +3044,7 @@
       "kind": "landmark",
       "world": [
         328,
-        158
+        164
       ],
       "localEntrance": [
         2,
@@ -3057,7 +3057,7 @@
         "script": "TaichungCity_Sign_CulturalHeritagePark",
         "world": [
           328,
-          158
+          164
         ],
         "nativeKey": "43:78",
         "local": [
@@ -3075,7 +3075,7 @@
       "kind": "landmark",
       "world": [
         80,
-        232
+        238
       ],
       "localEntrance": [
         39,
@@ -3088,7 +3088,7 @@
         "script": "TaichungCity_Sign_FengleSculpturePark",
         "world": [
           80,
-          232
+          238
         ],
         "nativeKey": "43:40",
         "local": [
@@ -3106,7 +3106,7 @@
       "kind": "landmark",
       "world": [
         99,
-        179
+        185
       ],
       "localEntrance": [
         9,
@@ -3119,7 +3119,7 @@
         "script": "TaichungCity_Sign_WenxinForestPark",
         "world": [
           99,
-          179
+          185
         ],
         "nativeKey": "43:46",
         "local": [
@@ -3137,7 +3137,7 @@
       "kind": "landmark",
       "world": [
         29,
-        140
+        146
       ],
       "localEntrance": [
         21,
@@ -3150,7 +3150,7 @@
         "script": "TaichungBoulevard_Sign_TigerCity",
         "world": [
           29,
-          140
+          146
         ],
         "nativeKey": "43:29",
         "local": [
@@ -3168,7 +3168,7 @@
       "kind": "landmark",
       "world": [
         11,
-        230
+        236
       ],
       "localEntrance": [
         3,
@@ -3181,7 +3181,7 @@
         "script": "TaichungBoulevard_Sign_RainbowVillage",
         "world": [
           11,
-          230
+          236
         ],
         "nativeKey": "43:32",
         "local": [
@@ -3199,11 +3199,11 @@
       "kind": "landmark",
       "world": [
         149,
-        127
+        133
       ],
       "localEntrance": [
         12,
-        19
+        22
       ],
       "exteriorMapId": "MAP_TAICHUNG_BLVD_JINGMING_1ST_STREET",
       "exteriorNativeKey": "43:55",
@@ -3212,12 +3212,12 @@
         "script": "TaichungBoulevard_Sign_JingmingStreet",
         "world": [
           149,
-          127
+          133
         ],
         "nativeKey": "43:55",
         "local": [
           12,
-          19
+          22
         ]
       }
     },
@@ -3230,25 +3230,25 @@
       "kind": "landmark",
       "world": [
         99,
-        128
+        132
       ],
       "localEntrance": [
         9,
-        1
+        21
       ],
-      "exteriorMapId": "MAP_TAICHUNG_BLVD_XITUN_E_3",
-      "exteriorNativeKey": "43:45",
+      "exteriorMapId": "MAP_TAICHUNG_BLVD_CITY_HALL",
+      "exteriorNativeKey": "43:44",
       "captureBit": 5,
       "captureInteraction": {
         "script": "TaichungBoulevard_Sign_CityHall",
         "world": [
           99,
-          128
+          132
         ],
-        "nativeKey": "43:45",
+        "nativeKey": "43:44",
         "local": [
           9,
-          1
+          21
         ]
       }
     },
@@ -3385,7 +3385,7 @@
       "kind": "landmark",
       "world": [
         26,
-        158
+        164
       ],
       "localEntrance": [
         18,
@@ -3398,7 +3398,7 @@
         "script": "TaichungLandmark_NationalTradeCenter",
         "world": [
           26,
-          158
+          164
         ],
         "nativeKey": "43:30",
         "local": [
@@ -3416,7 +3416,7 @@
       "kind": "landmark",
       "world": [
         29,
-        158
+        164
       ],
       "localEntrance": [
         21,
@@ -3429,7 +3429,7 @@
         "script": "TaichungLandmark_DingShengBHW",
         "world": [
           29,
-          158
+          164
         ],
         "nativeKey": "43:30",
         "local": [
@@ -3447,7 +3447,7 @@
       "kind": "landmark",
       "world": [
         22,
-        140
+        146
       ],
       "localEntrance": [
         14,
@@ -3460,7 +3460,7 @@
         "script": "TaichungLandmark_TheLin",
         "world": [
           22,
-          140
+          146
         ],
         "nativeKey": "43:29",
         "local": [
@@ -3731,9 +3731,15 @@
     },
     {
       "fromNativeKey": "43:37",
+      "toNativeKey": "43:44",
+      "direction": "right",
+      "nativeOffset": -22
+    },
+    {
+      "fromNativeKey": "43:37",
       "toNativeKey": "43:45",
       "direction": "right",
-      "nativeOffset": 0
+      "nativeOffset": 1
     },
     {
       "fromNativeKey": "43:38",
@@ -3875,6 +3881,12 @@
     },
     {
       "fromNativeKey": "43:44",
+      "toNativeKey": "43:37",
+      "direction": "left",
+      "nativeOffset": 22
+    },
+    {
+      "fromNativeKey": "43:44",
       "toNativeKey": "43:43",
       "direction": "up",
       "nativeOffset": 0
@@ -3895,7 +3907,7 @@
       "fromNativeKey": "43:45",
       "toNativeKey": "43:37",
       "direction": "left",
-      "nativeOffset": 0
+      "nativeOffset": -1
     },
     {
       "fromNativeKey": "43:45",
@@ -3913,7 +3925,7 @@
       "fromNativeKey": "43:45",
       "toNativeKey": "43:51",
       "direction": "right",
-      "nativeOffset": -19
+      "nativeOffset": -23
     },
     {
       "fromNativeKey": "43:46",
@@ -4033,7 +4045,7 @@
       "fromNativeKey": "43:51",
       "toNativeKey": "43:45",
       "direction": "left",
-      "nativeOffset": 19
+      "nativeOffset": 23
     },
     {
       "fromNativeKey": "43:51",
@@ -4896,7 +4908,7 @@
     }
   ],
   "sourceSha256": {
-    "compiledMapReport": "d7f60ddb06f963103d0b182439860f80932ec4fe0855fc32c5b644d098d6ef78",
+    "compiledMapReport": "260a63a3e74255f8d94a563587c7ebf87be34dba086421e88aa9cc4b233fb14f",
     "fill": "22d9c6695e21ab7419ccafe55d86e4833df8a5e394aee84133d4a1cd6b5849f6",
     "mapBook": "265d64cf1b47a26d412626301a6f1e542f3a19bcd89ec0084e6f08022a713b4d",
     "coolAlleyPaving": "4a216db0027306e406e3a9da833ae132f3650675f72991d62d6f7a6a062d0574",
@@ -4908,9 +4920,11 @@
     "fengjiaSouth": "f293263dd783ede83240cd029df9f198044040972ff7b0c38c2a8ff062c741b7",
     "fengjiaAlignedArt": "e4df271dd06957ce8948a0561805e4f332f049de5772cf7f30162f79d9c70282",
     "fineArtsToned": "1daa5b536583b99fc63be9ab5d242b2b271856838fdee299c18db4bf8cd14083",
+    "cityHallPlan": "40f4710ce906be003c3866b403300eb81b4ef7789ce123d861ad3eeecd3d174d",
+    "cityHallCompiler": "48377ed8e9e234c9be00ece8ef81cbdabc952d642614df18f4368297621e7c43",
     "streetPeople": "370ac784ff89540cc741402d14c495f5eefe7650c14feb2b51c076ffc8f6a07f",
     "landmarkSignPlan": "2fb0f4481091ce2b51c2e63e80a19020b7b4a2317130abf0c7d376d68fae2293",
     "namedXitunBindings": "a421378b20de3e224b25aeb0c1af057c0dee989c32f477a0ef95cc9160bdba2c"
   },
-  "geometryFingerprintSha256": "4dfd202484fca32162c15bc07633df0b289b9a6c78d19a93a122e040299f7ba2"
+  "geometryFingerprintSha256": "c1a01ed46de5a3df8d1d0bd039a027f272b519834e47aec8719e333324303da0"
 }

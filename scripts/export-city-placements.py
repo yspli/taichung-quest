@@ -7,6 +7,7 @@ Writes the world rectangle of each compiled map, every placement with the
 game-size sprite it is drawn from, and, for every map of the Taichung group, the
 maps one step away (connections and doors). scripts/complete-city-hd.py reads it.
 """
+import argparse
 import json
 import os
 import sys
@@ -38,7 +39,12 @@ def steps(game, group, city):
 
 
 def main():
-    game, authoring, out = (Path(a).resolve() for a in sys.argv[1:])
+    parser = argparse.ArgumentParser(description=__doc__)
+    for name in ('game', 'authoring', 'out'):
+        parser.add_argument(name, type=Path)
+    parser.add_argument('--compiled-report', type=Path)
+    args = parser.parse_args()
+    game, authoring, out = (path.resolve() for path in (args.game, args.authoring, args.out))
     os.environ['FILL_RAW'] = '1'
     sys.path.insert(0, str(authoring / 'src'))
     import events
@@ -73,11 +79,27 @@ def main():
     except Taken:
         pass
     group = json.loads((game / 'data/maps/map_groups.json').read_text())['gMapGroup_Taichung']
+    maps = {f"43.{group.index(m['nativeName'])}": dict(rect=m['rect'], name=m['nativeName']) for m in taken['maps']}
+    placements = [dict(p, native=str(city.sprite_path(authoring, p['sprite'])))
+                  for p in taken['fill']['placements'] if p['kind'] in ('building', 'landmark')]
+    if args.compiled_report:
+        report = json.loads(args.compiled_report.read_text())
+        registered = {f"43.{m['number']}": dict(rect=m['worldRect'], name=m['name']) for m in report['maps']}
+        assert maps.keys() == registered.keys() and all(m['name'] == registered[k]['name'] for k, m in maps.items())
+        if widening := report.get('cityHallBoulevard'):
+            # Civic masters have independently verified masks and enter the
+            # pack before the full-city coverage pass.
+            placements = [p for p in placements if not p['sprite'].startswith('civic-')]
+            for p in placements:
+                y = p['y']
+                old = widening['oldMedian']
+                p['y'] = widening['median'] if y == old else y + (widening['addedRows'] if y > old else 0)
+        else:
+            assert registered == maps
+        maps = registered
     out.write_text(json.dumps(dict(
-        steps=steps(game, group, {m['nativeName'] for m in taken['maps']}),
-        maps={f"43.{group.index(m['nativeName'])}": dict(rect=m['rect'], name=m['nativeName']) for m in taken['maps']},
-        placements=[dict(p, native=str(city.sprite_path(authoring, p['sprite'])))
-                    for p in taken['fill']['placements'] if p['kind'] in ('building', 'landmark')])) + '\n')
+        steps=steps(game, group, {m['name'] for m in maps.values()}),
+        maps=maps, placements=placements)) + '\n')
 
 
 if __name__ == '__main__':
