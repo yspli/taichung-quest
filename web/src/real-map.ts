@@ -8,7 +8,6 @@ import type { MapView, RealMapData } from './map-fold';
 
 const data = foldData as unknown as RealMapData;
 const OUTSIDE = [0x35 / 255, 0x3e / 255, 0x46 / 255] as const;   // the game map's own surround
-const LINE_BOX = [1000, 1000 * 256 / 353] as const;               // the boulevard line's drawing box (the map's shape)
 const PICTURE = data.sheet.picture;                               // the real picture reaches beyond the frame (0..1) on every side
 const TURN_TIME = 800;                                            // a full turn to north-up, in milliseconds
 // Shared by both drawing programs: a point of the frame, turned about the frame's middle (see turnPoint).
@@ -60,6 +59,9 @@ function loaded(image: HTMLImageElement) {
 /** Sets the real view up on the map frame. `ready` resolves once both pictures are in. */
 export function createRealMap(parts: RealMapParts) {
   const { map, canvas, gameArt, boulevard } = parts;
+  const lineBox = boulevard[0]?.ownerSVGElement?.viewBox.baseVal;
+  const lineWidth = lineBox?.width || 1000;
+  const lineHeight = lineBox?.height || lineWidth * gameArt.height / gameArt.width;
   let fold = 1;                  // the page opens on the game map
   let target = 1;
   let frame = 0;
@@ -106,8 +108,8 @@ export function createRealMap(parts: RealMapParts) {
   function layout() {
     const onRealMap = Number.parseFloat(getComputedStyle(map).getPropertyValue('--lp-pin-real')) || .62;
     const { game: gameStand, real: realStand, size } = pinStands(onRealMap);
-    const width = map.clientWidth || LINE_BOX[0];
-    const height = map.clientHeight || LINE_BOX[1];
+    const width = map.clientWidth || lineWidth;
+    const height = map.clientHeight || lineHeight;
     const shape = width / height;
     const degrees = data.sheet.turnedDegrees * ease(turn);
     const scale = pinScale(fold, onRealMap);
@@ -131,7 +133,7 @@ export function createRealMap(parts: RealMapParts) {
     const [anchorX, anchorY] = turnPoint(foldPoint(data.anchor.real, data.anchor.game, fold), degrees, shape);
     parts.anchor.style.left = `${(anchorX * 100).toFixed(3)}%`;
     parts.anchor.style.top = `${(anchorY * 100).toFixed(3)}%`;
-    const line = boulevardPoints(data, fold, LINE_BOX[0], LINE_BOX[1]);
+    const line = boulevardPoints(data, fold, lineWidth, lineHeight);
     boulevard.forEach((polyline) => polyline.setAttribute('points', line));
     const turned = degrees ? `rotate(${degrees.toFixed(2)}deg)` : '';
     const lineArt = boulevard[0]?.ownerSVGElement;

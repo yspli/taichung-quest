@@ -25,7 +25,8 @@ from PIL import Image
 
 WEB = Path(__file__).resolve().parents[1]
 STEP = 8                      # tiles between grid corners
-BOULEVARD_ROW = 108.5         # the centre row of Taiwan Blvd on the game map, in tiles
+# The survey fit uses the 353 × 256 game layout prior to widening Taiwan Blvd.
+STUDY_TOP, STUDY_BOTTOM, STUDY_HEIGHT = 104, 113, 256
 
 
 def main():
@@ -37,13 +38,21 @@ def main():
 
     city = json.loads((WEB / 'src/data/boulevard-preview.json').read_text())
     wide, tall = city['world']['width'], city['world']['height']
+    band, = [band for band in city['world']['streetBands'] if band.get('id') == 'taiwan']
+    _, boulevard_top, _, boulevard_bottom = band['bounds']
+    boulevard_row = (boulevard_top + boulevard_bottom) / 2
     sheet = json.loads((study / 'out/real-close.json').read_text())
     u0, v0, u1, v1 = sheet['view']              # what the map frame shows, in kilometres
     pu0, pv0, pu1, pv1 = sheet['box']           # the whole picture
     _, _, to_real = warp.load(str(study / 'control.json'))
 
     def on_sheet(tiles):
-        km = to_real(np.asarray(tiles, float))
+        # The real-world survey and pins stay fixed. Squeeze the wider road
+        # back into its original study band before sampling the existing fit.
+        game = np.asarray(tiles, float)
+        game[:, 1] = np.interp(game[:, 1], [0, boulevard_top, boulevard_bottom, tall],
+                               [0, STUDY_TOP, STUDY_BOTTOM, STUDY_HEIGHT])
+        km = to_real(game)
         return [[round(float((u - u0) / (u1 - u0)), 5), round(float((v - v0) / (v1 - v0)), 5)] for u, v in km]
 
     def flat(points):
@@ -52,8 +61,8 @@ def main():
     columns = sorted(set(range(0, wide, STEP)) | {wide})
     rows = sorted(set(range(0, tall, STEP)) | {tall})
     grid = [(x, y) for y in rows for x in columns]
-    along = [(x, BOULEVARD_ROW) for x in np.linspace(0, wide, 61)]
-    anchor = on_sheet([(wide / 2, BOULEVARD_ROW)])[0]
+    along = [(x, boulevard_row) for x in np.linspace(0, wide, 61)]
+    anchor = on_sheet([(wide / 2, boulevard_row)])[0]
     # Taiwan Blvd lies level on both maps: the fold slides its middle from one spot to the other and never tilts it.
     if max(abs(y - anchor[1]) for _, y in on_sheet(along)) > .05:
         sys.exit('Taiwan Blvd does not lie level on the real sheet. Redraw it first.')
@@ -94,7 +103,7 @@ def main():
                   'picture': [round((pu0 - u0) / (u1 - u0), 5), round((pv0 - v0) / (v1 - v0), 5),
                               round((pu1 - u0) / (u1 - u0), 5), round((pv1 - v0) / (v1 - v0), 5)]},
         # The middle of Taiwan Blvd on each map.
-        'anchor': {'game': [round(.5, 5), round(BOULEVARD_ROW / tall, 5)], 'real': anchor},
+        'anchor': {'game': [round(.5, 5), round(boulevard_row / tall, 5)], 'real': anchor},
         'mesh': {'columns': len(columns), 'rows': len(rows),
                  'game': flat([round(x / wide, 5), round(y / tall, 5)] for x, y in grid), 'real': flat(on_sheet(grid))},
         'boulevard': {'game': flat([round(float(x) / wide, 5), round(y / tall, 5)] for x, y in along), 'real': flat(on_sheet(along))},

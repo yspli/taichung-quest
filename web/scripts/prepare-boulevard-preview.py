@@ -78,12 +78,28 @@ def native_registry(root):
     return registry
 
 
-def street_bands(plan, fill, origin, forecourt=None):
+def projected_tile(point, widening):
+    x, y = point
+    if not widening:
+        return [x, y]
+    old_median = widening["oldMedian"]
+    if y == old_median:
+        y = widening["median"]
+    elif y > old_median:
+        y += widening["addedRows"]
+    return [x, y]
+
+
+def projected_rect(rect, widening):
+    return projected_tile(rect[:2], widening) + projected_tile(rect[2:], widening)
+
+
+def street_bands(plan, fill, origin, forecourt=None, widening=None):
     bands = []
     forecourt_applied = False
 
     def add(name, zh, rect, axis, street_id=None):
-        x0, y0, x1, y1 = rect
+        x0, y0, x1, y1 = projected_rect(rect, widening)
         bounds = [x0 - origin[0], y0 - origin[1], x1 - origin[0], y1 - origin[1]]
         band = {"name": {"en": name, "zh": zh}, "bounds": bounds, "axis": axis}
         if street_id is not None:
@@ -131,36 +147,46 @@ def terrain_images(fill, plan, candidate, geometry, report):
     import engine
     import events
 
-    world = events.build()
-    for site in report.get("northXitun", {}).get("sites", []):
-        world.put(site["block"], site["ground"])
-        for ground_rect in site.get("groundRects", []):
-            world.put(ground_rect["rect"], ground_rect["ground"])
-    tower_block = report.get("xitunTowerBlock", {})
-    forecourt = tower_block.get("forecourt")
-    if forecourt:
-        areas = tower_block.get("radarGround", [])
-        require(len(areas) == 3 and {tuple(area["worldRect"]) for area in areas} ==
-                {tuple(tower_block[key]) for key in ("oldLot", "towerLot", "forecourt")},
-                "The Xitun radar ground must cover both swapped blocks and the forecourt.")
-        apply_compiled_ground(world, areas)
-    elif paving := tower_block.get("paving"):
-        world.put(paving, "p")
-    apply_compiled_ground(world, report.get("xitunFrontageCleanup", {}).get("radarGround", []))
-    apply_compiled_ground(world, report.get("yuanbaoTemple", {}).get("ground", []))
-    for x, y in report.get("alleyPaving", {}).get("mergedSurfaceJoins", []):
-        world.put((x, y, x + 1, y + 1), "z")
-    apply_compiled_ground(world, report.get("fengjiaSouthEntrance", {}).get("radarGround", []))
+    widening = report.get("cityHallBoulevard")
     width, height = geometry["world"]["width"], geometry["world"]["height"]
     origin = plan["world"]["box"][:2]
+    tower_block = report.get("xitunTowerBlock", {})
+    forecourt = tower_block.get("forecourt")
+    if widening:
+        ground = widening["radarGround"]
+        rows = ground["rows"]
+        require(ground["worldRect"] == [*origin, origin[0] + width, origin[1] + height]
+                and len(rows) == height and all(len(row) == width for row in rows),
+                "The widened terrain must cover the exact compiled world.")
+        terrain_at = lambda x, y: rows[y - origin[1]][x - origin[0]]
+    else:
+        world = events.build()
+        for site in report.get("northXitun", {}).get("sites", []):
+            world.put(site["block"], site["ground"])
+            for ground_rect in site.get("groundRects", []):
+                world.put(ground_rect["rect"], ground_rect["ground"])
+        if forecourt:
+            areas = tower_block.get("radarGround", [])
+            require(len(areas) == 3 and {tuple(area["worldRect"]) for area in areas} ==
+                    {tuple(tower_block[key]) for key in ("oldLot", "towerLot", "forecourt")},
+                    "The Xitun radar ground must cover both swapped blocks and the forecourt.")
+            apply_compiled_ground(world, areas)
+        elif paving := tower_block.get("paving"):
+            world.put(paving, "p")
+        apply_compiled_ground(world, report.get("xitunFrontageCleanup", {}).get("radarGround", []))
+        apply_compiled_ground(world, report.get("yuanbaoTemple", {}).get("ground", []))
+        for x, y in report.get("alleyPaving", {}).get("mergedSurfaceJoins", []):
+            world.put((x, y, x + 1, y + 1), "z")
+        apply_compiled_ground(world, report.get("fengjiaSouthEntrance", {}).get("radarGround", []))
+        terrain_at = world.at
     ink = {
         "outside": "#334945", "arterial": "#445b54", "street": "#636f63", "alley": "#879783",
         "path": "#e7e6d0", "land": "#c7d1b9", "park": "#b1c6a1", "block": "#a4b595", "water": "#81abb9",
     }
     image = Image.new("RGB", (width + 4, height + 4), ink["outside"])
-    highway = {(x, y) for edge in plan["edges"] if edge["kind"] == "highway"
-               for x in range(edge["rect"][0], edge["rect"][2])
-               for y in range(edge["rect"][1], edge["rect"][3])}
+    highway_rects = [projected_rect(edge["rect"], widening) for edge in plan["edges"] if edge["kind"] == "highway"]
+    highway = {(x, y) for left, top, right, bottom in highway_rects
+               for x in range(left, right) for y in range(top, bottom)}
     named_streets = {(x + origin[0], y + origin[1]) for band in geometry["world"]["streetBands"]
                      for x in range(band["bounds"][0], band["bounds"][2])
                      for y in range(band["bounds"][1], band["bounds"][3])}
@@ -172,18 +198,22 @@ def terrain_images(fill, plan, candidate, geometry, report):
             for dx, walkable in enumerate(row):
                 walkable_by_tile[left + dx, top + dy] = walkable == "1"
     colors = {key: ImageColor.getrgb(value) for key, value in ink.items()}
-    pavilion_tiles = {(x, y) for left, top, right, bottom in report.get("pavilionDeck", {}).values()
+    pavilion_tiles = {tuple(projected_tile((x, y), widening))
+                      for left, top, right, bottom in report.get("pavilionDeck", {}).values()
                       for x in range(left, right) for y in range(top, bottom)}
     # Huimin's paths and the forecourt use path ink; other paving stays land.
-    huimin_path_tiles = {(x, y) for site in report.get("northXitun", {}).get("sites", [])
+    huimin_path_tiles = {tuple(projected_tile((x, y), widening))
+                         for site in report.get("northXitun", {}).get("sites", [])
                          if site["id"] == "huimin-park"
                          for ground_rect in site.get("groundRects", []) if ground_rect["ground"] == "p"
                          for x in range(ground_rect["rect"][0], ground_rect["rect"][2])
                          for y in range(ground_rect["rect"][1], ground_rect["rect"][3])}
+    if forecourt:
+        forecourt = projected_rect(forecourt, widening)
     for row in range(height):
         for col in range(width):
             tile = col + origin[0], row + origin[1]
-            ground = world.at(*tile)
+            ground = terrain_at(*tile)
             walkable = walkable_by_tile.get(tile)
             on_forecourt = (forecourt and forecourt[0] <= tile[0] < forecourt[2]
                             and forecourt[1] <= tile[1] < forecourt[3])
@@ -258,7 +288,8 @@ def main():
             "The raw design differs from the compiled Boulevard report.")
     raw = read(raw_path)
     plan = read(args.plan)
-    x0, y0, x1, y1 = plan["world"]["box"]
+    widening = report.get("cityHallBoulevard")
+    x0, y0, x1, y1 = widening["radarGround"]["worldRect"] if widening else plan["world"]["box"]
     width, height = x1 - x0, y1 - y0
 
     def normalize(point):
@@ -305,9 +336,18 @@ def main():
     if named_bindings:
         validate_named_bindings(named_bindings, captures)
         for site in named_bindings["sites"]:
-            installed[site["id"]] = {"id": site["id"],
-                                     "worldRect": site["game"]["authoredWorldRect"],
-                                     "signTile": site["game"]["authoredWorldInteraction"]}
+            game = site["game"]
+            installed[site["id"]] = {"id": site["id"], "worldRect": game["authoredWorldRect"],
+                                     "signTile": game["authoredWorldInteraction"]}
+            if widening:
+                for key in ("authoredWorldInteraction", "existingGuideInteraction"):
+                    if key in game:
+                        game[key] = projected_tile(game[key], widening)
+                parent = map_at(normalize(game["authoredWorldInteraction"]))
+                ox, oy = parent["worldOrigin"]
+                ix, iy = normalize(game["authoredWorldInteraction"])
+                game["nativeKey"] = parent["nativeKey"]
+                game["localInteraction"] = [ix - ox, iy - oy]
     sight_specs = EXTRA_SIGHTS | {place: INSTALLED_SIGHTS[place] for place in installed if place in INSTALLED_SIGHTS}
     require(set(installed) <= places.keys() | sight_specs.keys(),
             "An installed landmark has no website catalog entry.")
@@ -332,9 +372,9 @@ def main():
         if place in places and event["tile"] and (
             place not in events or event["type"] == "door" and events[place]["type"] != "door"
         ):
-            events[place] = event
+            events[place] = {**event, "tile": projected_tile(event["tile"], widening)}
     for place, entry in installed.items():
-        events[place] = {"type": "sign", "tile": entry["signTile"]}
+        events[place] = {"type": "sign", "tile": projected_tile(entry["signTile"], widening)}
     # Current registered doors own hall locations. The original design's events
     # predate the Confucius room and must not keep its old outdoor-only anchor.
     native_exteriors = {parent["nativeKey"]: read(args.native / "data/maps" / parent["nativeMapName"] / "map.json")
@@ -407,8 +447,8 @@ def main():
 
     if yuanbao:
         interaction = capture_anchors["yuanbao-temple"]
-        approach = normalize(yuanbao["readFrom"])
-        sign = normalize(yuanbao["signTile"])
+        approach = normalize(projected_tile(yuanbao["readFrom"], widening))
+        sign = normalize(projected_tile(yuanbao["signTile"], widening))
         require(interaction["script"] == yuanbao["script"] and interaction["world"] == sign
                 and map_at(approach)["nativeKey"] == interaction["nativeKey"] == yuanbao["nativeKey"]
                 and approach == [sign[0], sign[1] + 1],
@@ -453,8 +493,8 @@ def main():
         "schemaVersion": 1, "contractId": "taichung-boulevard-preview",
         "coordinateSystem": {"units": "metatiles", "metatilePixels": 16, "northUp": False},
         "world": {"width": width, "height": height, "homeWorld": markers["guest-house"]["world"],
-                  "streetBands": street_bands(plan, raw, (x0, y0), report.get("xitunTowerBlock", {}).get("forecourt")),
-                  "neighborhoods": [{"name": {"en": en, "zh": zh}, "tile": normalize([x, y])}
+                  "streetBands": street_bands(plan, raw, (x0, y0), report.get("xitunTowerBlock", {}).get("forecourt"), widening),
+                  "neighborhoods": [{"name": {"en": en, "zh": zh}, "tile": normalize(projected_tile([x, y], widening))}
                                     for en, zh, x, y in NEIGHBORHOODS.values()]},
         "mapsByNativeKey": {entry["nativeKey"]: entry for entry in exteriors.values()} | interiors,
         "markersById": markers, "seams": seams, "extraSights": extras,
@@ -471,13 +511,30 @@ def main():
     metadata = read(args.rom_dir / "build.json")
     require(digest(source_rom) == metadata["sha256"] == digest(args.native / "pokefirered.gba"),
             "The frozen cartridge differs from its native build.")
-    symbols = subprocess.check_output([args.nm, "--defined-only", "--print-size", args.native / "pokefirered.elf"], text=True)
+    elf = args.native / "pokefirered.elf"
+    metadata["elfSha256"] = digest(elf)
+    metadata["sourceTree"] = subprocess.check_output(
+        ["git", "-C", args.native, "rev-parse", f"{metadata['sourceCommit']}^{{tree}}"], text=True).strip()
+    symbols = subprocess.check_output([args.nm, "--defined-only", "--print-size", elf], text=True)
     [symbol] = [line.split() for line in symbols.splitlines() if line.endswith(" gTaichungEncounterBridge")]
     address, size = [int(value, 16) for value in symbol[:2]]
     require(size in (64, 72) and address % 4 == 0 and 0x02000000 <= address <= 0x02040000 - size,
             "The native encounter bridge has an unexpected layout.")
     metadata["encounterBridge"] = {"version": {64: 1, 72: 2}[size], "size": size, "address": address,
                                     "magicA": 0x4E454354, "magicB": 0x31525443}
+    badge_manifest = args.native / "data/taichung/story-confucius/badge-display-manifest-v1.json"
+    if "badgeBridge" in metadata and badge_manifest.is_file():
+        presentation = read(badge_manifest)
+        badges = presentation["badges"]
+        gym_ids = [badge["landmarkId"] for badge in badges]
+        require(presentation["schemaVersion"] == 1 and presentation["assetSetId"]
+                and [badge["gymIndex"] for badge in badges] == list(range(10))
+                and [badge["completionBit"] for badge in badges] == list(range(10))
+                and len(set(gym_ids)) == 10
+                and all(markers[gym_id]["kind"] == "landmark-gym" for gym_id in gym_ids),
+                "The badge manifest must match the ten compiled gym slots.")
+        metadata["badgePresentation"] = {"schemaVersion": 1, "assetSetId": presentation["assetSetId"],
+                                         "gymIds": gym_ids}
     metadata["minimap"] = {"schemaVersion": 1, "geometryFingerprintSha256": fingerprint}
     dest = WEB / "public/roms"
     dest.mkdir(parents=True, exist_ok=True)
