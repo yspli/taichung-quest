@@ -522,6 +522,19 @@ def main():
             "The native encounter bridge has an unexpected layout.")
     metadata["encounterBridge"] = {"version": {64: 1, 72: 2}[size], "size": size, "address": address,
                                     "magicA": 0x4E454354, "magicB": 0x31525443}
+    badge_manifest = args.native / "data/taichung/story-confucius/badge-display-manifest-v1.json"
+    if "badgeBridge" in metadata and badge_manifest.is_file():
+        presentation = read(badge_manifest)
+        badges = presentation["badges"]
+        gym_ids = [badge["landmarkId"] for badge in badges]
+        require(presentation["schemaVersion"] == 1 and presentation["assetSetId"]
+                and [badge["gymIndex"] for badge in badges] == list(range(10))
+                and [badge["completionBit"] for badge in badges] == list(range(10))
+                and len(set(gym_ids)) == 10
+                and all(markers[gym_id]["kind"] == "landmark-gym" for gym_id in gym_ids),
+                "The badge manifest must match the ten compiled gym slots.")
+        metadata["badgePresentation"] = {"schemaVersion": 1, "assetSetId": presentation["assetSetId"],
+                                         "gymIds": gym_ids}
     metadata["minimap"] = {"schemaVersion": 1, "geometryFingerprintSha256": fingerprint}
     dest = WEB / "public/roms"
     dest.mkdir(parents=True, exist_ok=True)
