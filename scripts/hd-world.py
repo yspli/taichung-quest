@@ -360,11 +360,13 @@ def main():
     lib = library()
     entries, pictures, pack_maps = [], {}, {}
     group_maps = groups[groups['group_order'][args.group]]
-    painted_config = os.path.join(game, 'tools/taichung/gym_interiors/painted_rooms.json')
     painted_rooms = {}
-    if os.path.isfile(painted_config):
-        with open(painted_config) as file:
-            painted_rooms = {entry['map']: slug for slug, entry in json.load(file).items()}
+    room_tools = os.path.join(game, 'tools/taichung/gym_interiors')
+    for filename, key in (('painted_rooms.json', 'map'), ('expansion_rooms.json', 'nativeMap')):
+        config = os.path.join(room_tools, filename)
+        if os.path.isfile(config):
+            with open(config) as file:
+                painted_rooms.update({entry[key]: slug for slug, entry in json.load(file).items()})
     selected = sorted(set(args.map_number)) if args.map_number else range(len(group_maps))
     if any(index not in range(len(group_maps)) for index in selected):
         ap.error('Map number is outside the selected group.')
