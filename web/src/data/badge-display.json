@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "assetSetId": "taichung-badges-masters-v1",
-  "sourceCommit": "384e80bc",
-  "sourceManifestSha256": "fe6a3224012d2ff5e3d050f4e8c511a2201cdca9f927505a04229048f8cd47de",
+  "assetSetId": "taichung-badges-masters-v2",
+  "sourceCommit": "926921411c1615d292551baa33a60578d8797d2f",
+  "sourceManifestSha256": "18f0962cf6bbf26bb0b8cca2c4f92ff2bed621afc168994572edbceaf0305cbe",
   "provenance": "Available approved review-v3 SVGs contain only16/32pixel rectangles. No independent high-resolution master was found in the original badge source set; all large versions are explicitly new faithful vector redraws, not claims of recovered detail.",
   "badges": [
     {
@@ -154,6 +154,36 @@
         "zh": "國家歌劇院"
       },
       "svgSha256": "46f44f6cf95dccd544a2bf89c8cfc97d506378e21670a66bfe8966a92a80635a"
+    },
+    {
+      "gymIndex": 10,
+      "completionBit": 10,
+      "landmarkId": "green-museumbrary",
+      "badgeId": "badge.green-museumbrary",
+      "name": {
+        "en": "Canopy Badge",
+        "zh": "綠葉徽章"
+      },
+      "landmark": {
+        "en": "Green Museumbrary",
+        "zh": "臺中綠美圖"
+      },
+      "svgSha256": "72da5bc91165ff0b277e2e9f11d8b43696d946bdf69d34f820881a51e6bc7cd4"
+    },
+    {
+      "gymIndex": 11,
+      "completionBit": 11,
+      "landmarkId": "baseball-stadium",
+      "badgeId": "badge.baseball-stadium",
+      "name": {
+        "en": "Diamond Badge",
+        "zh": "球場徽章"
+      },
+      "landmark": {
+        "en": "Ballpark",
+        "zh": "洲際棒球場"
+      },
+      "svgSha256": "1e567716625715e36d862d0daf29deed7a88674de01e5e5051859aa7ab758f52"
     }
   ]
 }
