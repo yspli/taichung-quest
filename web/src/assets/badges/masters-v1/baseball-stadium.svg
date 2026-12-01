@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 256 256" role="img">
+  <title>Diamond Badge</title>
+  <g stroke="#283848" stroke-linejoin="round" stroke-linecap="round">
+    <path fill="#283848" stroke-width="8" d="M128 28l100 88v34l-100 83-100-83v-34z"/>
+    <path fill="#f8c858" stroke-width="6" d="M128 20l100 87v33l-100 78-100-78v-33z"/>
+    <path fill="#a84850" stroke-width="6" d="M128 39l82 74v18l-82 66-82-66v-18z"/>
+    <path fill="#e87858" stroke-width="5" d="M128 57l64 59v12l-64 51-64-51v-12z"/>
+    <path fill="none" stroke="#f8c858" stroke-width="5" d="M128 72l47 46-47 40-47-40z"/>
+    <path fill="#f8f0d0" stroke-width="6" d="M128 72a48 48 0 1 1 0 96 48 48 0 0 1 0-96z"/>
+    <path fill="none" stroke="#a84850" stroke-width="5" d="M106 79c14 19 12 47-12 74m56-74c-14 19-12 47 12 74"/>
+    <path fill="none" stroke="#a84850" stroke-width="5" d="M105 96l13 5m-15 13 13 4m-21 11 12 6m44-39-13 5m15 13-13 4m21 11-12 6"/>
+    <path fill="#f8f0d0" stroke-width="3" d="M128 176l11 8-11 10-11-10z"/>
+  </g>
+</svg>

@@ -36,6 +36,16 @@ export function escapeHtml(value: string) {
   return value.replace(/[&<>"']/g, (character) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[character]!);
 }
 
+export function gymLeaderDetail(place: LandingLandmark, leader?: string) {
+  if (!place.gymPresentation || !leader) return '';
+  const art = landmarkArt[place.id];
+  if (!art?.leader || !art.team) return '';
+  return `<div class="gym-leader-detail"><img src="${escapeHtml(art.leader)}" alt="" width="40" height="40">
+    <div><span>${escapeHtml(t('Gym leader'))}</span> <strong>${escapeHtml(leader)}</strong>
+      <p aria-label="${escapeHtml(t("Leader's team"))}">${art.team.map(mon => escapeHtml(t(mon.name))).join(' · ')}</p></div></div>`;
+}
+
+
 
 export function createCityGuide(host: GuideHost) {
   const { width, height } = cityGeometry.world;
@@ -109,7 +119,7 @@ export function createCityGuide(host: GuideHost) {
     dialog.querySelector('#landmark-detail')!.innerHTML = `
       ${art}
       <div class="landmark-copy"><p class="landmark-category">${escapeHtml(chinese ? place.categoryZh : place.category)} <span>· ${escapeHtml(chinese ? place.districtZh : place.districtEn)}</span></p><h3>${escapeHtml(chinese ? place.nameZh : place.nameEn)}<span lang="${chinese ? 'en' : 'zh-Hant'}">${escapeHtml(chinese ? place.nameEn : place.nameZh)}</span></h3><p class="visitor-description">${escapeHtml(chinese ? place.descriptionZh : place.description)}</p>${place.location ? `<div class="visitor-address"><span>${t('Real-world address')}</span><address>${escapeHtml(chinese ? place.location.addressZh : place.location.address)}</address></div>` : ''}${info.url ? `<div class="visitor-link"><a class="official-link" href="${escapeHtml(info.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(info.visitLabel)} <span aria-hidden="true">↗</span></a></div>` : ''}</div>
-      <div class="landmark-game-note"><span class="area-status ${place.playable ? 'area-playable' : 'area-planned'}">${t(areaLabel)}</span><p>${t(areaNote)}</p><div class="gym-note"><span>${t(gym ? 'FICTIONAL GYM CHALLENGE' : 'LANDMARK')}</span>${encounter ? `<p class="guide-encounter-species"><span class="lp-mon" aria-hidden="true" style="background-image:url('${escapeHtml(encounter.icon)}')"></span>${escapeHtml(t(encounter.name))} · Lv. ${encounter.level}</p>` : ''}<p>${t(gymNote)}</p>${gym && captureNote ? `<p>${t(captureNote)}</p>` : ''}<p class="guide-encounter-status" hidden></p></div></div>`;
+      <div class="landmark-game-note"><span class="area-status ${place.playable ? 'area-playable' : 'area-planned'}">${t(areaLabel)}</span><p>${t(areaNote)}</p><div class="gym-note"><span>${t(gym ? 'FICTIONAL GYM CHALLENGE' : 'LANDMARK')}</span>${gymLeaderDetail(place, info.leader)}${encounter ? `<p class="guide-encounter-species"><span class="lp-mon" aria-hidden="true" style="background-image:url('${escapeHtml(encounter.icon)}')"></span>${escapeHtml(t(encounter.name))} · Lv. ${encounter.level}</p>` : ''}<p>${t(gymNote)}</p>${gym && captureNote ? `<p>${t(captureNote)}</p>` : ''}<p class="guide-encounter-status" hidden></p></div></div>`;
     renderEncounterStatus();
     layoutLabels();
     if (reveal && matchMedia('(max-width: 670px)').matches) dialog.querySelector('#landmark-detail')!.scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });

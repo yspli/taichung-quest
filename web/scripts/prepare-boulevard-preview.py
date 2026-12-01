@@ -4,6 +4,7 @@ import argparse
 from hashlib import sha256
 import json
 import os
+import re
 from pathlib import Path
 import shutil
 import subprocess
@@ -245,6 +246,56 @@ def terrain_images(fill, plan, candidate, geometry, report):
     overview.save(ART / "city.webp", lossless=True, method=6, quality=100)
 
 
+def expansion_leaders(native):
+    leaders = read(DATA / "expansion-gym-leaders.json")["gyms"]
+    trainers = (native / "src/data/trainers.h").read_text()
+    parties = (native / "src/data/trainer_parties.h").read_text()
+    for place, leader in leaders.items():
+        trainer = re.search(rf"\[{leader['trainer']}\] = \{{(.*?)\n    \}},", trainers, re.S)
+        party = re.search(rf"{leader['party']}\[\] = \{{(.*?)\n\}};", parties, re.S)
+        artist = leader["art"]
+        portrait = WEB / "src/assets/leaders/portraits" / f"{artist}.webp"
+        native_art = native / "graphics/taichung/characters" / artist
+        require(trainer and leader["party"] in trainer[1] and party
+                and re.findall(r"\.species = SPECIES_([A-Z_]+)", party[1]) == leader["species"],
+                f"The website's {place} team differs from the native party.")
+        require(f"TRAINER_PIC_TAICHUNG_{artist.upper()}" in trainer[1]
+                and portrait.is_file() and digest(portrait) == leader["portraitSha256"]
+                and digest(native_art / "battle.png") == leader["nativePortraitSha256"]
+                and digest(native_art / "battle.pal") == leader["nativePortraitPaletteSha256"],
+                f"The reviewed {place} portrait does not match its native trainer.")
+        for species, expected in leader["iconSha256"].items():
+            name = species.lower()
+            icon = WEB / "src/assets/pokemon/icon" / f"{name}.png"
+            require(digest(icon) == expected == digest(native / "graphics/pokemon" / name / "icon.png"),
+                    f"The {species} website icon does not match native source.")
+    return leaders
+
+
+def export_expansion_badges(path, presentation, metadata, places):
+    output_file = DATA / "badge-display.json"
+    output = read(output_file)
+    prior = output["badges"][:10]
+    native_badges = presentation["badges"]
+    require(len(prior) == 10, "The original ten browser badges are required.")
+    for record, native in zip(prior, native_badges[:10]):
+        require(record["landmarkId"] == native["landmarkId"] and record["svgSha256"] == native["sha256"]["svg"],
+                "The first ten badge assets and slots must match the original browser designs.")
+    appended = []
+    for native in native_badges[10:]:
+        place = places[native["landmarkId"]]
+        art = WEB / "src/assets/badges/masters-v1" / f"{place['id']}.svg"
+        require(digest(art) == native["sha256"]["svg"], f"The web badge art differs for {place['id']}.")
+        appended.append(dict(gymIndex=native["gymIndex"], completionBit=native["completionBit"],
+                             landmarkId=place["id"], badgeId=native["badgeId"],
+                             name=dict(en=place["badgeNameEn"], zh=place["badgeNameZh"]),
+                             landmark=dict(en=place["shortNameEn"], zh=place["shortNameZh"]),
+                             svgSha256=digest(art)))
+    output.update(assetSetId=presentation["assetSetId"], sourceCommit=metadata["sourceCommit"],
+                  sourceManifestSha256=digest(path), badges=prior + appended)
+    write(output_file, output)
+
+
 def landmark_facades(native, fill, report, extras):
     approved = native / "tools/taichung/boulevard_city/landmark-art"
     kit = fill / "kit/sprites"
@@ -260,6 +311,11 @@ def landmark_facades(native, fill, report, extras):
             source = kit / f"{sprite}.png"
         require(source.is_file() and digest(source) == report["spriteSha256"].get(sprite),
                 f"{landmark} art does not match the compiled Boulevard report.")
+        if landmark == "shen-ji-new-village":
+            # Its landing card is a separately approved view of the courtyard.
+            require((WEB / "src/assets/landmarks/isolated" / filename).is_file(),
+                    "The approved Shen Ji landing card is missing.")
+            continue
         if landmark in {"calligraphy-greenway", "yuanbao-temple"} or fengjia_arch:
             source = WEB / "src/assets/landmarks/reviewed" / f"{landmark}-4x.png"
         with Image.open(source) as sprite:
@@ -293,9 +349,11 @@ def main():
     badges = presentation["badges"] if presentation else []
     gym_ids = [badge["landmarkId"] for badge in badges]
     extended_gyms = {}
+    leaders = {}
     if len(badges) == 12:
         require(gym_ids[10:] == list(EXTENDED_GYM_HALLS), "The two appended gym slots are out of order.")
         extended_gyms = {badge["landmarkId"]: badge for badge in badges[10:]}
+        leaders = expansion_leaders(args.native)
     raw_path = args.fill / "out/fill-raw.json"
     require(digest(raw_path) == report["sourceSha256"]["fill"]
             and digest(args.fill / "out/mapbook.json") == report["sourceSha256"]["mapBook"],
@@ -379,9 +437,11 @@ def main():
                **sight_copy[place]}
         if place in extended_gyms:
             name = extended_gyms[place]["name"]
-            require(all(isinstance(name.get(locale), str) and name[locale] for locale in ("en", "zh")),
+            require(all(isinstance(name.get(locale), str) and name[locale] for locale in ("en", "zh-TW")),
                     f"The gym badge name for {place} must be bilingual.")
-            row.update(kind="gym", gymStatus="playable", badgeNameEn=name["en"], badgeNameZh=name["zh"],
+            leader = leaders[place]["leader"]
+            row.update(kind="gym", gymStatus="playable", badgeNameEn=name["en"], badgeNameZh=name["zh-TW"],
+                       gymPresentation=True, gymLeaderEn=leader["en"], gymLeaderZh=leader["zh"],
                        landmarkHallRef=EXTENDED_GYM_HALLS[place])
         extras.append(row)
         places[place] = row
@@ -487,6 +547,16 @@ def main():
                   "world": point, "localEntrance": [point[0] - ox, point[1] - oy],
                   "exteriorMapId": parent["mapId"], "exteriorNativeKey": parent["nativeKey"]}
         markers[place] = marker
+        if place in extended_gyms:
+            anchor = capture_anchors.get(place)
+            require(event["type"] == "door" and anchor and point != anchor["world"],
+                    f"{place} must have a gym door and a separate outdoor encounter.")
+            room = registry[event["destMap"]]
+            hall = read(args.native / "data/maps" / room["nativeMapName"] / "map.json")
+            require(hall["object_events"]
+                    and hall["object_events"][0]["graphics_id"] == f"OBJ_EVENT_GFX_TAICHUNG_{leaders[place]['art'].upper()}",
+                    f"{place} must use the final overworld leader.")
+            marker["gymMapId"] = event["destMap"]
         if place in captures:
             marker["captureBit"] = captures[place]["stableSiteId"]
             if place in capture_anchors:
@@ -551,6 +621,8 @@ def main():
                 "The badge manifest must match the compiled gym slots.")
         metadata["badgePresentation"] = {"schemaVersion": 1, "assetSetId": presentation["assetSetId"],
                                          "gymIds": gym_ids}
+        if extended_gyms:
+            export_expansion_badges(badge_manifest, presentation, metadata, places)
     metadata["minimap"] = {"schemaVersion": 1, "geometryFingerprintSha256": fingerprint}
     dest = WEB / "public/roms"
     dest.mkdir(parents=True, exist_ok=True)

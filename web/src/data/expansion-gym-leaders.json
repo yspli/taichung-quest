@@ -1,0 +1,56 @@
+{
+  "rosterSource": "b1ebeaa75b43bf35c3938bb32fa622c469365c34",
+  "rosterReceiptSha256": "ec5c4221ef7805679aa20f0c9bdf1b739c2d4fb55cfef039ba491486c479f825",
+  "gyms": {
+    "green-museumbrary": {
+      "gymIndex": 10,
+      "trainerId": 763,
+      "trainer": "TRAINER_TAICHUNG_MUSEUMBRARY_LEADER",
+      "party": "sParty_TaichungMuseumbraryShuwen",
+      "leader": {
+        "en": "Shuwen",
+        "zh": "書文"
+      },
+      "art": "shuwen",
+      "species": [
+        "HYPNO",
+        "VENOMOTH",
+        "NINETALES"
+      ],
+      "iconSha256": {
+        "HYPNO": "4fd81d135a717b517b61a14f86f0416069f002c933d3e96419c94d4684aac0fd",
+        "VENOMOTH": "6c07ce2c91fc919f20dca51c90a24d0b818ae74f34bf58df8d4debf81da446b5",
+        "NINETALES": "9eb87b3a79b7f304e4d656dfdffddcc79ec2d9c30a0debc767c5db3a557e0841"
+      },
+      "portraitSourceSha256": "d18ce82d05bec2dd360312006d2d25092536786b5b437c2a62f719d201c8c3d2",
+      "portraitSha256": "846c7ab1f0664ead1157e8b58f95dda2f8d03330cfe9d3fbf50437cf2a755016",
+      "nativePortraitSha256": "117e7b5a7a6bb73a5217b4442072a8fe6a7708c1635d6d795181d40cfa311504",
+      "nativePortraitPaletteSha256": "ddbe19a30de6458c20d35bd23bfd0265da27d583ccd77321c34c01a673d56b0d"
+    },
+    "baseball-stadium": {
+      "gymIndex": 11,
+      "trainerId": 764,
+      "trainer": "TRAINER_TAICHUNG_BALLPARK_LEADER",
+      "party": "sParty_TaichungBallparkHongyu",
+      "leader": {
+        "en": "Coach Hongyu",
+        "zh": "宏宇教練"
+      },
+      "art": "hongyu",
+      "species": [
+        "DODRIO",
+        "HITMONCHAN",
+        "SANDSLASH"
+      ],
+      "iconSha256": {
+        "DODRIO": "18b6b39c9162a490ba3099f5c56d0fe8b46c65b6768c970e2ec0f6800f931700",
+        "HITMONCHAN": "9f77f50d4bfb03273d7140f260cbc94a00ff868e91dbd3c35c74f1c0b75eae20",
+        "SANDSLASH": "cfc243a0dcec22a89e340a0d2e1a9a2f8057d91704666b277f1ade9fe4cf0efb"
+      },
+      "portraitSourceSha256": "dfde345bc60486fd7e964f1aa084eee389233274bd8658f1426f4fe76e6eda56",
+      "portraitSha256": "e3edbe11da5fe464439c9fa2b5380daee3bb35ac18b1d4df4a0536f9756e68b9",
+      "nativePortraitSha256": "1ec7c72198eaa5c3940b7530875b5603811c4b5b335bc928320e85ce39f0d481",
+      "nativePortraitPaletteSha256": "1ae0e4b4d4560616070302e7feb6902ecefcaa265feb53f5e1ef06394d9af491"
+    }
+  }
+}

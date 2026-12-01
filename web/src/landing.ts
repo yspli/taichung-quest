@@ -3,7 +3,7 @@ import { observeNeighborhoodLayout } from './neighborhood-layout';
 import landmarkCatalog from './data/landmarks.json';
 import { BOULEVARD_PREVIEW, cityGeometry as city, sightCatalog } from './preview-world';
 import './landing.css';
-import { escapeHtml } from './city-guide';
+import { escapeHtml, gymLeaderDetail } from './city-guide';
 import { getLocale, onLocaleChange, setLocale, t } from './i18n';
 import type { Locale } from './i18n';
 import { badgeArt, capturePokemon, landingMedia, landmarkArt } from './landing-assets';
@@ -270,6 +270,7 @@ function renderDetail(id: string) {
     <div class="lp-detail-body" role="region" aria-labelledby="lp-detail-name" tabindex="0">
       <div class="lp-detail-meta"><span>No. ${number(index)} · ${escapeHtml(info.district)}</span>${encounter ? `<span class="lp-detail-capture">${monIcon(encounter, 0, false)} <span>${escapeHtml(t(encounter.name))} · Lv. ${encounter.level}</span></span>` : ''}</div>
       <div class="lp-detail-names"><h3 class="lp-display" id="lp-detail-name">${escapeHtml(info.name)}</h3><span>${escapeHtml(info.otherName)}</span></div>
+      ${gymLeaderDetail(place, info.leader)}
       <p class="lp-detail-text">${escapeHtml(info.description)}</p>
       ${info.url ? `<div class="lp-visit-link"><a href="${escapeHtml(info.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(info.visitLabel)} <span aria-hidden="true">↗</span></a></div>` : ''}
     </div>`;

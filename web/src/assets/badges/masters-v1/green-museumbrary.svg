@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 256 256" role="img">
+  <title>Canopy Badge</title>
+  <g stroke="#283848" stroke-linejoin="round" stroke-linecap="round">
+    <path fill="#283848" stroke-width="8" d="M32 71l57-43h78l57 43v100l-33 42H65l-33-42z"/>
+    <path fill="#90d8b0" stroke-width="6" d="M32 62l57-43h78l57 43v95l-33 42H65l-33-42z"/>
+    <path fill="#40a8a0" stroke-width="5" d="M46 71l47-36h70l47 36v81l-26 31H72l-26-31z"/>
+    <path fill="#609858" stroke-width="5" d="M111 113c-6-16-3-31 10-44 12-11 32-15 56-18-3 24-11 42-25 52-13 10-27 12-41 10z"/>
+    <path fill="none" stroke="#f8f0d0" stroke-width="6" d="M114 115l41-43"/>
+    <path fill="#f8f0d0" stroke-width="6" d="M63 119c27-8 49-2 65 11 16-13 38-19 65-11v46c-27-8-49-2-65 11-16-13-38-19-65-11z"/>
+    <path fill="none" stroke="#c88838" stroke-width="5" d="M128 132v38m-51-39c14-1 23 2 32 7m38 0c9-5 18-8 32-7"/>
+    <path fill="none" stroke="#90d8b0" stroke-width="6" d="M70 76l23-18h14"/>
+  </g>
+</svg>

@@ -260,6 +260,13 @@ const zh: Record<string, string> = {
   'Facade art pending': '建築美術製作中',
   'facade art': '建築美術',
   'Gym leader': '館主',
+  'Hypno': '引夢貘人',
+  'Venomoth': '摩魯蛾',
+  'Ninetales': '九尾',
+  'Dodrio': '嘟嘟利',
+  'Hitmonchan': '快拳郎',
+  'Sandslash': '穿山王',
+
   'Leader\'s team': '館主隊伍',
   'To be revealed': '尚未公開',
   'In real life': '現實中的這裡',
