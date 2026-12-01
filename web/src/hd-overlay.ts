@@ -30,7 +30,7 @@ type Options = { getScene: () => HdScene | undefined };
 const W = 240, H = 160;
 const RUN = 6;
 
-type SpriteTemplate = { character: string; kind: string; frame: number; east: boolean; w: number; h: number; atlasX: number; atlasY: number; px: Uint16Array; opaque: number };
+type SpriteTemplate = { character: string; kind: string; frame: number; east: boolean; w: number; h: number; atlasX: number; atlasY: number; px: Uint16Array; opaque: number; preserveNativeFootprint?: boolean };
 type SpritePack = { atlas: HTMLImageElement; index: Map<number, [SpriteTemplate, number, number][]>; first: Uint8Array };
 
 async function loadSprites(base: string): Promise<SpritePack> {
@@ -479,7 +479,9 @@ export class HdOverlay {
       let patched = false;
       for (const { t, x, y } of sprites) {
         const s = this.packScale;
-        this.smooth(k !== s);
+        // A native-footprint image already contains subpixel detail. Sampling
+        // it directly keeps that art inside the pixels the occlusion pass knows.
+        this.smooth(!t.preserveNativeFootprint);
         out.drawImage(this.sprites.atlas, t.atlasX, t.atlasY, t.w * s, t.h * s, x * k, y * k, t.w * k, t.h * k);
         this.smooth(false);
         // Whatever covers the character in the game (grass, a roof, a text box) stays on top.
