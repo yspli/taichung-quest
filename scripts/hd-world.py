@@ -254,6 +254,9 @@ class Streamed:
     def metatiles(self, num):
         table = words(os.path.join(self.sec, f'map_{num:02}_metatiles.bin'))
         banks = open(os.path.join(self.sec, f'map_{num:02}_banks.bin'), 'rb').read()
+        return self.draw_metatiles(table, banks)
+
+    def draw_metatiles(self, table, banks):
         count = len(table) // 8
         cache = {}
 
@@ -288,6 +291,23 @@ class Streamed:
             cache[key] = Image.fromarray(img, 'RGB')
             return cache[key]
         return draw
+
+
+class PaintedRoom(Streamed):
+    """A streamed gym with a blank primary bank and a private artwork bank."""
+
+    def __init__(self, game, slug):
+        self.sec = os.path.join(game, 'data/tilesets/secondary/taichung_painted_rooms', slug)
+        self.tiles = [b'', open(os.path.join(self.sec, 'tiles.bin'), 'rb').read()]
+        pal = words(os.path.join(self.sec, 'palettes.bin'))
+        self.palettes = [pal[i:i + 16] for i in range(0, len(pal), 16)]
+        self.primary = [0] * (640 * 8)
+        self.tile_cache = {}
+
+    def metatiles(self):
+        table = words(os.path.join(self.sec, 'metatiles.bin'))
+        banks = open(os.path.join(self.sec, 'banks.bin'), 'rb').read()
+        return self.draw_metatiles(table, banks)
 
 
 def streamed_grid(game, layouts, maps, name):
@@ -340,6 +360,11 @@ def main():
     lib = library()
     entries, pictures, pack_maps = [], {}, {}
     group_maps = groups[groups['group_order'][args.group]]
+    painted_config = os.path.join(game, 'tools/taichung/gym_interiors/painted_rooms.json')
+    painted_rooms = {}
+    if os.path.isfile(painted_config):
+        with open(painted_config) as file:
+            painted_rooms = {entry['map']: slug for slug, entry in json.load(file).items()}
     selected = sorted(set(args.map_number)) if args.map_number else range(len(group_maps))
     if any(index not in range(len(group_maps)) for index in selected):
         ap.error('Map number is outside the selected group.')
@@ -352,6 +377,10 @@ def main():
             streamed = streamed or Streamed(game)
             grid, (w, h) = streamed_grid(game, layouts, maps, name)
             ref = render_fn(grid, streamed.metatiles(int(key[1].removeprefix('gTileset_Boulevard'))))
+        elif key[1].startswith('gTileset_TaichungPainted'):
+            painted = PaintedRoom(game, painted_rooms[name])
+            grid, (w, h) = streamed_grid(game, layouts, maps, name)
+            ref = render_fn(grid, painted.metatiles())
         else:
             if key not in tile_cache:
                 try:
