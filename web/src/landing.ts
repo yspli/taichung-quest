@@ -268,7 +268,7 @@ function renderDetail(id: string) {
   return `
     <div class="lp-detail-art">${facade}${team ? `<div class="lp-detail-team" role="group" aria-label="${escapeHtml(t("Leader's team"))}">${team.map((mon, slot) => monIcon(mon, slot)).join('')}</div>` : ''}</div>
     <div class="lp-detail-body" role="region" aria-labelledby="lp-detail-name" tabindex="0">
-      <div class="lp-detail-meta"><span>No. ${number(index)} · ${escapeHtml(info.district)}</span>${encounter ? `<span class="lp-detail-capture">${monIcon(encounter, 0, false)} <span>${escapeHtml(t(encounter.name))} · Lv. ${encounter.level}</span></span>` : ''}</div>
+      <div class="lp-detail-meta${place.gymPresentation ? ' is-expansion' : ''}"><span>No. ${number(index)} · ${escapeHtml(info.district)}</span>${encounter ? `<span class="lp-detail-capture">${monIcon(encounter, 0, false)} <span>${escapeHtml(t(encounter.name))} · Lv. ${encounter.level}</span></span>` : ''}</div>
       <div class="lp-detail-names"><h3 class="lp-display" id="lp-detail-name">${escapeHtml(info.name)}</h3><span>${escapeHtml(info.otherName)}</span></div>
       ${gymLeaderDetail(place, info.leader)}
       <p class="lp-detail-text">${escapeHtml(info.description)}</p>
