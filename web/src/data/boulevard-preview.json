@@ -2616,7 +2616,7 @@
       "parentNativeKey": "43:60",
       "parentMarkerId": "shen-ji-new-village",
       "parentEntranceWorld": [
-        196,
+        195,
         163
       ],
       "indoorLabel": {
@@ -2919,11 +2919,11 @@
       },
       "kind": "landmark",
       "world": [
-        196,
+        195,
         163
       ],
       "localEntrance": [
-        29,
+        28,
         11
       ],
       "exteriorMapId": "MAP_TAICHUNG_BLVD_SHEN_JI_NEW_VILLAGE",
@@ -4908,7 +4908,7 @@
     }
   ],
   "sourceSha256": {
-    "compiledMapReport": "01f84bbcb1c2387428fd4879a38f6274205e4d95ebb489c3e2795fd5721afb31",
+    "compiledMapReport": "b8e0d0c1378b3490477e7550ca144b1ef341930513bdee2ddc6744a63038e999",
     "fill": "22d9c6695e21ab7419ccafe55d86e4833df8a5e394aee84133d4a1cd6b5849f6",
     "mapBook": "265d64cf1b47a26d412626301a6f1e542f3a19bcd89ec0084e6f08022a713b4d",
     "coolAlleyPaving": "4a216db0027306e406e3a9da833ae132f3650675f72991d62d6f7a6a062d0574",
@@ -4926,5 +4926,5 @@
     "landmarkSignPlan": "2fb0f4481091ce2b51c2e63e80a19020b7b4a2317130abf0c7d376d68fae2293",
     "namedXitunBindings": "a421378b20de3e224b25aeb0c1af057c0dee989c32f477a0ef95cc9160bdba2c"
   },
-  "geometryFingerprintSha256": "c1a01ed46de5a3df8d1d0bd039a027f272b519834e47aec8719e333324303da0"
+  "geometryFingerprintSha256": "43707bb1163be33fcbbdf75885947488d5db37dd109b4dea4593088426301e7d"
 }
