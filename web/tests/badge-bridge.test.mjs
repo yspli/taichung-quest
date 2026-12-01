@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import { TWELVE_GYM_IDS } from '../src/badge-view-model.ts';
 import { NativeBadgeBridge, parseBadgeMetadata, readBadgeSnapshot } from '../src/badge-bridge.ts';
 const metadata = { version: 1, size: 32, address: 0x0203f020, magicA: 0x44424354, magicB: 0x31303047 };
 const sha = 'a'.repeat(64);
@@ -35,6 +36,29 @@ test('anchored reads validate collection/award and never search a mirror or writ
   f.words[6] = 255 << 24; f.words[7] = 0;
   assert.equal(readBadgeSnapshot(f.anchor, metadata).scene, 0);
   assert.equal(readBadgeSnapshot({ ...f.anchor, heap: new Uint8Array(1024) }, metadata), undefined);
+});
+
+test('the twelve-slot binding reads new wins without remapping old or reserved bits', () => {
+  const build = { sha256: sha, bytes: 16, badgeBridge: metadata,
+    badgePresentation: { schemaVersion: 1, assetSetId: 'draft-art', gymIds: [...TWELVE_GYM_IDS] } };
+  const expanded = parseBadgeMetadata(build, sha, 16);
+  assert.equal(expanded.gymCount, 12);
+  const f = fixture();
+  const legacySaveMask = (1 << 5) | (1 << 8);
+  f.words[6] = legacySaveMask | 1 << 16 | 10 << 24;
+  assert.equal(readBadgeSnapshot(f.anchor, metadata), undefined);
+  assert.deepEqual([readBadgeSnapshot(f.anchor, expanded).selectedGym, readBadgeSnapshot(f.anchor, expanded).completedMask],
+    [10, legacySaveMask]);
+  for (const gym of [10, 11]) {
+    const mask = legacySaveMask | 1 << gym;
+    f.words[6] = mask | 2 << 16 | gym << 24;
+    assert.equal(readBadgeSnapshot(f.anchor, expanded).completedMask, mask);
+    assert.equal(readBadgeSnapshot(f.anchor, metadata), undefined);
+  }
+  f.words[6] = 1 << 12 | 1 << 16 | 11 << 24;
+  assert.equal(readBadgeSnapshot(f.anchor, expanded), undefined);
+  f.words[6] = legacySaveMask | 1 << 16 | 12 << 24;
+  assert.equal(readBadgeSnapshot(f.anchor, expanded), undefined);
 });
 
 test('scene requires advancing native frames, clears on fade/menu/pause/reset and expires a frozen frame', async () => {

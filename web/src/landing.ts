@@ -12,6 +12,7 @@ import { pixelFlag } from './landing-flag';
 import { MARKS as MINIMAP_MARKS } from './minimap';
 import { districtLabelSpots, isGym, isGymOpen, localizedPlace, markerPosition, orderPlaces, placeStatus, placeWorld } from './landing-model';
 import type { LandingLandmark } from './landing-model';
+import { TWELVE_GYM_IDS } from './badge-view-model';
 import type { MapView } from './map-fold';
 
 interface LandingHost {
@@ -20,7 +21,7 @@ interface LandingHost {
   getState(): { running: boolean; starting: boolean; immersive: boolean; hasSave: boolean };
 }
 
-// Every pin on the page: the ten gyms, then the landmarks without one (temple halls and outdoor set pieces).
+// Every pin on the page: gyms first, then visitor halls and outdoor landmarks.
 const landmarks = orderPlaces([...landmarkCatalog, ...sightCatalog] as LandingLandmark[]);
 const gyms = landmarks.filter(isGym);
 const sights = landmarks.filter((place) => !isGym(place));
@@ -100,7 +101,9 @@ function renderStreets() {
 // Step 3’s City Pass uses the same stable badge IDs and original-detail masters.
 function renderPass() {
   const chinese = getLocale() === 'zh-Hant';
-  return gyms.map((place, index) => {
+  return TWELVE_GYM_IDS.flatMap((id, index) => {
+    const place = gyms.find(gym => gym.id === id);
+    if (!place) return [];
     const badge = (chinese ? place.badgeNameZh : place.badgeNameEn) ?? '';
     const label = `${number(index)} · ${badge} · ${chinese ? place.shortNameZh : place.shortNameEn}`;
     const art = badgeArt[place.id] ? `<img src="${escapeHtml(badgeArt[place.id])}" alt="" width="256" height="256">` : '';
@@ -206,7 +209,7 @@ function markup() {
             <p>${copy('The bike is yours from the start — tap B. On the first screen, pick your language and set wild Pokémon encounters and trainer encounters to Off, Low or Normal.')}</p>
           </div>
           <div class="lp-step">
-            <div class="lp-pass" id="lp-pass">${renderPass()}</div>
+            <div class="lp-pass" id="lp-pass" data-slots="${gyms.length}">${renderPass()}</div>
             <span class="lp-step-label">${copy('STEP 3')}</span>
             <h3>${copy('Fill your City Pass')}</h3>
             <p>${copy("Beat a landmark's leader to earn its stamp. Lose, and you're healed back at the plaza for another try.")}</p>

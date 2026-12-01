@@ -6,7 +6,14 @@ const slot = byId<HTMLSelectElement>('slot');
 badgeDesigns.forEach((badge, index) => slot.add(new Option(`${index} · ${badge.name.en}`, String(index))));
 const screen = byId('badge-fixture-screen');
 const view = createBadgeView(screen, badgeDesigns); view.setPaired(true);
-const metadata = { version: 1 as const, size: 32 as const, address: 0x0203f020, magicA: 0x44424354, magicB: 0x31303047 };
+const gymCount = badgeDesigns.length === 12 ? 12 as const : undefined;
+if (gymCount) {
+  byId<HTMLSelectElement>('owned').add(
+    new Option('Historical slots five and eight', String(0x120)));
+  byId<HTMLSelectElement>('owned').add(new Option('New gym stamps', String(0xc00)));
+  byId<HTMLSelectElement>('owned').add(new Option('All twelve', String(0xfff)));
+}
+const metadata = { version: 1 as const, size: 32 as const, address: 0x0203f020, magicA: 0x44424354, magicB: 0x31303047, gymCount };
 const heap = new Uint8Array(new SharedArrayBuffer(1024));
 const words = new Uint32Array(heap.buffer, 160, 8);
 words.set([metadata.magicA, metadata.magicB, 0x00200001, metadata.address, 2, 1, 0, 0]);
@@ -38,7 +45,7 @@ byId('run').addEventListener('click', () => {
     byId('results').textContent = lines.join('\n'); return;
   }
   lines.push(`${!root.hidden ? 'PASS' : 'FAIL'} paired advancing native scene visible`);
-  lines.push(`${root.querySelectorAll('.badge-view-slot').length === 10 ? 'PASS' : 'FAIL'} ten stable slots`);
+  lines.push(`${root.querySelectorAll('.badge-view-slot').length === badgeDesigns.length ? 'PASS' : 'FAIL'} stable slots`);
   lines.push(`${root.querySelectorAll('.badge-view-slot.is-earned').length === Number(packet.completedMask).toString(2).replace(/0/g,'').length ? 'PASS' : 'FAIL'} exact native earned mask`);
   lines.push(`${root.querySelector('.is-selected')?.getAttribute('data-gym') === packet.selectedGym ? 'PASS' : 'FAIL'} genuine packet selection`);
   lines.push(`${getComputedStyle(root).pointerEvents === 'none' && root.querySelectorAll('button,input,select,[tabindex]').length === 0 ? 'PASS' : 'FAIL'} no presentation input/focus controls`);

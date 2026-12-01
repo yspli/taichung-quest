@@ -16,6 +16,11 @@ from capture_sites import captures_from_registry, validate_named_bindings
 WEB = Path(__file__).resolve().parents[1]
 DATA = WEB / "src/data"
 ART = WEB / "src/assets/boulevard"
+EXTENDED_GYM_HALLS = {
+    "green-museumbrary": "MAP_TAICHUNG_GREEN_MUSEUMBRARY_GYM",
+    "baseball-stadium": "MAP_TAICHUNG_INTERCONTINENTAL_BALLPARK_GYM",
+}
+
 GEOMETRY_FIELDS = ("schemaVersion", "coordinateSystem", "world", "mapsByNativeKey", "markersById", "seams")
 EXTRA_SIGHTS = {
     "tiger-city": ("Tiger City", "老虎城", "xitun", "Shopping centre", "購物中心"),
@@ -282,6 +287,15 @@ def main():
     args = parser.parse_args()
     candidate = args.candidate or args.fill / "out/native-city-codex"
     report = read(candidate / "build-report.json")
+    metadata = read(args.rom_dir / "build.json")
+    badge_manifest = args.native / "data/taichung/story-confucius/badge-display-manifest-v1.json"
+    presentation = read(badge_manifest) if "badgeBridge" in metadata and badge_manifest.is_file() else None
+    badges = presentation["badges"] if presentation else []
+    gym_ids = [badge["landmarkId"] for badge in badges]
+    extended_gyms = {}
+    if len(badges) == 12:
+        require(gym_ids[10:] == list(EXTENDED_GYM_HALLS), "The two appended gym slots are out of order.")
+        extended_gyms = {badge["landmarkId"]: badge for badge in badges[10:]}
     raw_path = args.fill / "out/fill-raw.json"
     require(digest(raw_path) == report["sourceSha256"]["fill"]
             and digest(args.fill / "out/mapbook.json") == report["sourceSha256"]["mapBook"],
@@ -363,6 +377,12 @@ def main():
                "category": category, "categoryZh": category_zh,
                "kind": "sight", "gymStatus": "not-a-gym", "playable": place in installed or place in captures,
                **sight_copy[place]}
+        if place in extended_gyms:
+            name = extended_gyms[place]["name"]
+            require(all(isinstance(name.get(locale), str) and name[locale] for locale in ("en", "zh")),
+                    f"The gym badge name for {place} must be bilingual.")
+            row.update(kind="gym", gymStatus="playable", badgeNameEn=name["en"], badgeNameZh=name["zh"],
+                       landmarkHallRef=EXTENDED_GYM_HALLS[place])
         extras.append(row)
         places[place] = row
     places["guest-house"] = {"nameEn": "Guest house", "nameZh": "旅宿", "kind": "visit"}
@@ -508,7 +528,6 @@ def main():
     terrain_images(args.fill, plan, candidate, geometry, report)
     landmark_facades(args.native, args.fill, report, extras)
     source_rom = args.rom_dir / "taichung-firered.gba"
-    metadata = read(args.rom_dir / "build.json")
     require(digest(source_rom) == metadata["sha256"] == digest(args.native / "pokefirered.gba"),
             "The frozen cartridge differs from its native build.")
     elf = args.native / "pokefirered.elf"
@@ -522,17 +541,14 @@ def main():
             "The native encounter bridge has an unexpected layout.")
     metadata["encounterBridge"] = {"version": {64: 1, 72: 2}[size], "size": size, "address": address,
                                     "magicA": 0x4E454354, "magicB": 0x31525443}
-    badge_manifest = args.native / "data/taichung/story-confucius/badge-display-manifest-v1.json"
-    if "badgeBridge" in metadata and badge_manifest.is_file():
-        presentation = read(badge_manifest)
-        badges = presentation["badges"]
-        gym_ids = [badge["landmarkId"] for badge in badges]
-        require(presentation["schemaVersion"] == 1 and presentation["assetSetId"]
-                and [badge["gymIndex"] for badge in badges] == list(range(10))
-                and [badge["completionBit"] for badge in badges] == list(range(10))
-                and len(set(gym_ids)) == 10
-                and all(markers[gym_id]["kind"] == "landmark-gym" for gym_id in gym_ids),
-                "The badge manifest must match the ten compiled gym slots.")
+    if presentation:
+        count = len(badges)
+        require(presentation["schemaVersion"] == 1 and presentation["assetSetId"] and count in (10, 12)
+                and [badge["gymIndex"] for badge in badges] == list(range(count))
+                and [badge["completionBit"] for badge in badges] == list(range(count))
+                and len(set(gym_ids)) == count
+                and set(gym_ids) == {key for key, marker in markers.items() if marker["kind"] == "landmark-gym"},
+                "The badge manifest must match the compiled gym slots.")
         metadata["badgePresentation"] = {"schemaVersion": 1, "assetSetId": presentation["assetSetId"],
                                          "gymIds": gym_ids}
     metadata["minimap"] = {"schemaVersion": 1, "geometryFingerprintSha256": fingerprint}

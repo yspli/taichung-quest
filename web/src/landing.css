@@ -189,6 +189,7 @@ html[lang="zh-Hant"] .lp-card-other { font-family: inherit; font-size: 12px; let
 .lp-shot { aspect-ratio: 3/2; overflow: hidden; border: 6px solid var(--lp-bezel); border-radius: 4px; background: var(--lp-meadow); }
 .lp-shot img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .lp-pass { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; align-content: center; aspect-ratio: 3/2; padding: 18px; border: 1px solid var(--lp-card-line); border-radius: 4px; background: var(--lp-card); }
+.lp-pass[data-slots="12"] { grid-template-columns: repeat(6, minmax(0,1fr)); }
 .lp-stamp { display: flex; align-items: center; justify-content: center; aspect-ratio: 1; border: 1.5px dashed #b6bda8; border-radius: 50%; color: #9aa48f; font: 11px var(--lp-pixel); transform: rotate(-12deg); }
 .lp-stamp.is-earned { border: 2px solid var(--lp-coral); background: #d46d4d18; color: var(--lp-link-hover); }
 /* The badge stays upright and crisp inside the tilted stamp ring; its number tucks under it. */
