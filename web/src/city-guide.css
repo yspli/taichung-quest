@@ -113,3 +113,9 @@ html[lang="zh-Hant"] .landmark-tab-names b { font-size: 9px; color: #99a28b; }
 
 .visitor-link { margin-top: 18px; padding-top: 15px; border-top: 1px solid #6e7b6155; }
 .visitor-link .official-link { overflow-wrap: anywhere; }
+
+.gym-leader-detail { display: flex; align-items: center; gap: 8px; min-width: 0; font: 13px/1.35 system-ui, sans-serif; }
+.gym-leader-detail img { width: 40px; height: 40px; object-fit: contain; flex: 0 0 40px; }
+.gym-leader-detail div { min-width: 0; }
+.gym-leader-detail span { font-size: 11px; }
+.gym-leader-detail p { margin: 2px 0 0; font-size: 11px; overflow-wrap: anywhere; }

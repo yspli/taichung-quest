@@ -187,14 +187,17 @@ def verify_badge_presentation(source, state, metadata):
     manifest = read_json(raw, 'Committed badge display manifest')
     badges = manifest.get('badges')
     require(manifest.get('schemaVersion') == 1 and type(manifest.get('assetSetId')) is str
-            and type(badges) is list and len(badges) == 10 and all(type(item) is dict for item in badges)
-            and [item.get('gymIndex') for item in badges] == list(range(10))
-            and [item.get('completionBit') for item in badges] == list(range(10)),
-            'Badge manifest must preserve all ten native completion slots')
+            and type(badges) is list and len(badges) in (10, 12) and all(type(item) is dict for item in badges)
+            and [item.get('gymIndex') for item in badges] == list(range(len(badges)))
+            and [item.get('completionBit') for item in badges] == list(range(len(badges))),
+            'Badge manifest must preserve the native completion slots')
     expected = dict(schemaVersion=1, assetSetId=manifest.get('assetSetId'),
                     gymIds=[item.get('landmarkId') for item in badges])
-    require(all(type(item) is str and item for item in expected['gymIds']) and len(set(expected['gymIds'])) == 10,
-            'Badge manifest must identify ten distinct places')
+    ids = expected['gymIds']
+    require(all(type(item) is str and item for item in ids) and len(set(ids)) == len(badges),
+            'Badge manifest must identify distinct places')
+    require(len(ids) == 10 or ids[10:] == ['green-museumbrary', 'baseball-stadium'],
+            'Badge manifest must append the two new gym places in save order')
     require(type(presentation) is dict and set(presentation) == set(expected)
             and type(presentation.get('schemaVersion')) is int
             and presentation == expected, 'Badge presentation differs from the committed native artwork layout')

@@ -1,10 +1,11 @@
+import { extendedGymCount } from './badge-view-model.ts';
 import { CAPTURE_MASK } from './capture-persistence.ts';
 
 /** Read-only TCNAV001 client. The GBA address identifies the native packet. */
 export const NAVIGATION_FLAGS = { READY: 1, FIELD: 2, POSITION_VALID: 4, OUTDOOR: 8, INDOOR: 16, CYCLING: 32, CAN_TOGGLE_BIKE: 64 } as const;
 const FIELD_SCRIPT_CONTEXTS = (1 << 4) | (1 << 5); // Native SCRIPT and DIALOGUE.
 export type NavigationMetadata = ({ version: 1; size: 48 } | { version: 2; size: 52 }) &
-  { address: number; magicA: number; magicB: number };
+  { address: number; magicA: number; magicB: number; gymCount?: 12 };
 export type NavigationSnapshot = {
   sequence: number; frame: number; flags: number; x: number; y: number;
   mapGroup: number; mapNumber: number; facing: number; mapType: number;
@@ -29,7 +30,8 @@ export function parseNavigationMetadata(value: unknown, romSha256: string, romBy
     : packet.version === 2 && packet.size === 52 ? { version: 2, size: 52 } as const : undefined;
   if (!format || packet.magicA !== MAGIC_A || packet.magicB !== MAGIC_B) return;
   if (typeof packet.address !== 'number' || !Number.isInteger(packet.address) || packet.address % 4 || packet.address < 0x02000000 || packet.address > 0x02040000 - format.size) return;
-  return { ...format, address: packet.address, magicA: MAGIC_A, magicB: MAGIC_B };
+  const gymCount = extendedGymCount(build.badgePresentation);
+  return { ...format, address: packet.address, magicA: MAGIC_A, magicB: MAGIC_B, ...(gymCount && { gymCount }) };
 }
 
 function heapWords(heap: Uint8Array) {
@@ -51,7 +53,7 @@ export function readNavigationSnapshot(heap: Uint8Array, offset: number, metadat
   const gymMask = copy[10] >>> 16;
   const captureMask = copy[11];
   if ((copy[6] & ~127) || (metadata.version === 1 ? gymMask !== 0 || captureMask !== 0
-    : gymMask > 0x03ff || captureMask > CAPTURE_MASK)) return;
+    : gymMask >= 1 << (metadata.gymCount ?? 10) || captureMask > CAPTURE_MASK)) return;
   return {
     sequence, frame: copy[5], flags: copy[6], x: (copy[7] << 16) >> 16, y: copy[7] >> 16,
     mapGroup: copy[8] & 255, mapNumber: copy[8] >>> 8 & 255, facing: copy[8] >>> 16 & 255, mapType: copy[8] >>> 24,

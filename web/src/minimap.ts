@@ -13,6 +13,7 @@ import radarArt from './assets/minimap/city.png';
 import boulevardRadar from './assets/boulevard/radar.png';
 import { isGym, placeWorld } from './landing-model';
 import type { LandingLandmark } from './landing-model';
+import { TWELVE_GYM_IDS } from './badge-view-model';
 import { capturePokemon } from './landing-assets';
 
 export const MARKS = {
@@ -66,11 +67,12 @@ export function createMinimap(options: {
   const { width, height } = geometry.world;
   const { margin } = RADAR_ART;
   const panel = RADAR_PANEL;
-  const gymIds = (landmarkCatalog as LandingLandmark[]).filter(isGym).map((place) => place.id);
+  const gymIds: readonly string[] = TWELVE_GYM_IDS;
   const places = ([...landmarkCatalog, ...sightCatalog] as LandingLandmark[]).map((place) => {
-    const gymBit = gymIds.indexOf(place.id);
+    const gym = isGym(place);
+    const gymBit = gym ? gymIds.indexOf(place.id) : -1;
     const captureBit = geometry.markersById[place.id]?.captureBit;
-    const kind: 'gym' | 'sight' | 'capture' = gymBit >= 0 ? 'gym' : captureBit === undefined ? 'sight' : 'capture';
+    const kind: 'gym' | 'sight' | 'capture' = gym ? 'gym' : captureBit === undefined ? 'sight' : 'capture';
     return { id: place.id, kind, gymBit, captureBit, encounter: capturePokemon(captureBit),
              name: { en: place.nameEn, zh: place.nameZh }, world: placeWorld(place, geometry.markersById) };
   });

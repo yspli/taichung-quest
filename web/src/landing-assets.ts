@@ -1,5 +1,6 @@
 import { sharpBadgeArt } from './badge-art';
 import captureSpecies from './data/capture-species.json';
+import expansion from './data/expansion-gym-leaders.json';
 import bikeShot from './assets/landing/bike-greenway.png';
 import cityMap from './assets/landing/city-map.png';
 import boulevardMap from './assets/boulevard/city.webp';
@@ -65,6 +66,20 @@ export interface LandmarkArt { facade?: string; tint: string; leader?: string; t
 const mon = (name: string, icon: string): PokemonIcon => ({ name, icon });
 
 const iconFiles = import.meta.glob<string>('./assets/pokemon/icon/*.png', { eager: true, import: 'default' });
+const portraits = import.meta.glob<string>('./assets/leaders/portraits/*.webp', { eager: true, import: 'default' });
+
+export function expansionGymArt(id: string) {
+  const site = expansion.gyms[id as keyof typeof expansion.gyms];
+  if (!site) return;
+  return {
+    leader: portraits[`./assets/leaders/portraits/${site.art}.webp`],
+    team: site.species.map(species => {
+      const name = species[0] + species.slice(1).toLowerCase();
+      return mon(name, iconFiles[`./assets/pokemon/icon/${species.toLowerCase()}.png`]);
+    }),
+  };
+}
+
 /** The Pokémon the game keeps at a capture site (a landmark marker's captureBit), when the site has its icon. */
 export function capturePokemon(site: number | undefined): (PokemonIcon & { level: number }) | undefined {
   if (site === undefined) return;
@@ -80,6 +95,8 @@ const neutral = '#eee8dc';
 
 // Species follow native roster checkpoint 3349d1f1 (src/data/trainer_parties.h), in battle order.
 export const landmarkArt: Record<string, LandmarkArt> = {
+  'green-museumbrary': { tint: park, ...expansionGymArt('green-museumbrary') },
+  'baseball-stadium': { tint: modern, ...expansionGymArt('baseball-stadium') },
   'old-taichung-station': { tint: brick, leader: jun, team: [mon('Raticate', raticateIcon), mon('Pidgeot', pidgeotIcon), mon('Persian', persianIcon)] },
   'taichung-park': { tint: park, leader: lian, team: [mon('Seaking', seakingIcon), mon('Golduck', golduckIcon), mon('Pidgeot', pidgeotIcon)] },
   miyahara: { tint: brick, leader: peiqi, team: [mon('Dewgong', dewgongIcon), mon('Cloyster', cloysterIcon), mon('Lapras', laprasIcon)] },

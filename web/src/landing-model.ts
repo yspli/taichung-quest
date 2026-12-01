@@ -33,6 +33,7 @@ export interface LandingLandmark {
   badgeNameZh?: string;
   gameAreaRef?: string;
   gymStatus: 'planned' | 'pending-verification' | 'playable' | 'not-a-gym';
+  gymPresentation?: true;
   gymLeaderEn?: string;
   gymLeaderZh?: string;
   landingNameEn?: string;

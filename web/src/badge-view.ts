@@ -1,5 +1,6 @@
 import type { BadgeDesign } from './badge-art';
 import type { BadgeState } from './badge-bridge';
+import { matchesBadgeGymOrder } from './badge-view-model';
 import './badge-view.css';
 
 const node = (tag: string, className: string, text = '') => {
@@ -12,6 +13,7 @@ export function createBadgeView(screen: HTMLElement, badges: BadgeDesign[]) {
   const header = node('div', 'badge-view-header');
   const title = node('strong', 'badge-view-title'); const count = node('span', 'badge-view-count'); header.append(title, count);
   const grid = node('div', 'badge-view-grid');
+  grid.dataset.slots = String(badges.length);
   const slots = badges.map((badge, index) => {
     const slot = node('div', 'badge-view-slot'); slot.dataset.gym = String(index);
     const image = document.createElement('img'); image.alt = ''; image.src = badge.art; image.draggable = false;
@@ -23,7 +25,7 @@ export function createBadgeView(screen: HTMLElement, badges: BadgeDesign[]) {
   const footer = node('div', 'badge-view-footer'); root.append(header, grid, detail, footer); screen.append(root);
   let paired = false, loaded = false, state: BadgeState = {}, lastKey = '';
   const preload = badges.map(badge => new Promise<void>((resolve, reject) => { const image = new Image(); image.onload = () => resolve(); image.onerror = reject; image.src = badge.art; }));
-  void Promise.all(preload).then(() => { loaded = badges.length === 10 && badges.every((badge, index) => badge.gymIndex === index && !!badge.art); render(); }, () => { loaded = false; render(); });
+  void Promise.all(preload).then(() => { loaded = matchesBadgeGymOrder(badges.map(badge => badge.landmarkId)) && badges.every((badge, index) => badge.gymIndex === index && !!badge.art); render(); }, () => { loaded = false; render(); });
 
   function render() {
     const packet = state.snapshot;
@@ -40,7 +42,7 @@ export function createBadgeView(screen: HTMLElement, badges: BadgeDesign[]) {
     root.lang = zh ? 'zh-Hant' : 'en'; root.dataset.scene = 'collection'; root.dataset.selectedGym = String(packet.selectedGym);
     root.dataset.completedMask = String(packet.completedMask);
     title.textContent = zh ? '臺中城市護照' : 'CITY PASS';
-    count.textContent = `${packet.completedMask.toString(2).replace(/0/g, '').length} / 10`;
+    count.textContent = `${packet.completedMask.toString(2).replace(/0/g, '').length} / ${badges.length}`;
     slots.forEach(({ slot, mark }, index) => {
       const complete = !!(packet.completedMask & (1 << index));
       slot.classList.toggle('is-earned', complete); slot.classList.toggle('is-selected', index === packet.selectedGym);

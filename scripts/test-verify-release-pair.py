@@ -339,6 +339,27 @@ class ReleasePairTests(unittest.TestCase):
                 with self.assertRaisesRegex(PAIR.PairError,'Badge presentation differs'):
                     self.verify()
 
+    def test_badge_presentation_keeps_two_appended_completion_slots(self):
+        ids = ['station', 'park', 'miyahara', 'science', 'greenway', 'confucius',
+               'arts', 'fengjia', 'wanhe', 'theater', 'green-museumbrary', 'baseball-stadium']
+        manifest = dict(schemaVersion=1, assetSetId='extended-test-art-set',
+                        badges=[dict(gymIndex=i, completionBit=i, landmarkId=name) for i,name in enumerate(ids)])
+        path = self.source / 'data/taichung/story-confucius/badge-display-manifest-v1.json'
+        path.parent.mkdir(parents=True)
+        path.write_bytes(PAIR.json_bytes(manifest))
+        self.commit('register appended badge slots')
+        self.build['sourceCommit'] = self.git('rev-parse','HEAD').decode().strip()
+        self.patch.write_bytes(self.git('diff','--binary',self.upstream,'HEAD'))
+        binding = dict(schemaVersion=1, assetSetId=manifest['assetSetId'], gymIds=ids)
+        self.build['badgePresentation'] = binding
+        self.save_metadata()
+        receipt,_ = self.verify()
+        self.assertEqual(receipt['badgePresentation']['gymIds'],ids)
+        binding['gymIds'] = ids[:10] + list(reversed(ids[10:]))
+        self.save_metadata()
+        with self.assertRaisesRegex(PAIR.PairError,'Badge presentation differs'):
+            self.verify()
+
     def test_metadata_geometry_binding_is_checked(self):
         self.build['minimap']['geometryFingerprintSha256'] = '0' * 64
         self.save_metadata()

@@ -1,8 +1,9 @@
+import { extendedGymCount } from './badge-view-model.ts';
 import type { NativeEwramAnchor } from './navigation-bridge';
 
 /** TCBDG001: read-only native collection/award state, addressed through the
  * existing verified EWRAM allocation. No scan, requests, writes or input hooks. */
-export type BadgeMetadata = { version: 1; size: 32; address: number; magicA: number; magicB: number };
+export type BadgeMetadata = { version: 1; size: 32; address: number; magicA: number; magicB: number; gymCount?: 12 };
 export type BadgeSnapshot = { publication: number; frame: number; completedMask: number;
   scene: number; selectedGym: number; flags: number; language: number };
 export type BadgeState = { snapshot?: BadgeSnapshot };
@@ -17,7 +18,8 @@ export function parseBadgeMetadata(value: unknown, romSha256: string, romBytes: 
     || !packet || packet.version !== 1 || packet.size !== 32 || packet.magicA !== MAGIC_A || packet.magicB !== MAGIC_B
     || typeof packet.address !== 'number' || !Number.isInteger(packet.address) || packet.address % 4
     || packet.address < 0x02000000 || packet.address > 0x02040000 - 32) return;
-  return { version: 1, size: 32, address: packet.address, magicA: MAGIC_A, magicB: MAGIC_B };
+  const gymCount = extendedGymCount(build.badgePresentation);
+  return { version: 1, size: 32, address: packet.address, magicA: MAGIC_A, magicB: MAGIC_B, ...(gymCount && { gymCount }) };
 }
 
 export function readBadgeSnapshot(anchor: NativeEwramAnchor, metadata: BadgeMetadata): BadgeSnapshot | undefined {
@@ -37,9 +39,10 @@ export function readBadgeSnapshot(anchor: NativeEwramAnchor, metadata: BadgeMeta
   const selectedGym = copy[6] >>> 24;
   const flags = copy[7] & 255;
   const language = copy[7] >>> 8 & 255;
-  if (completedMask > 0x3ff || scene > 2 || flags & ~1 || copy[7] >>> 16 || language > 2
+  const gymCount = metadata.gymCount ?? 10;
+  if (completedMask >= 1 << gymCount || scene > 2 || flags & ~1 || copy[7] >>> 16 || language > 2
     || (scene === 0 ? completedMask !== 0 || selectedGym !== 255 || flags !== 0 || language !== 0
-      : selectedGym > 9 || language < 1 || (scene === 2 && !(completedMask & (1 << selectedGym))))) return;
+      : selectedGym >= gymCount || language < 1 || (scene === 2 && !(completedMask & (1 << selectedGym))))) return;
   return { publication, frame: copy[5], completedMask, scene, selectedGym, flags, language };
 }
 

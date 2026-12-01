@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import { TWELVE_GYM_IDS } from '../src/badge-view-model.ts';
 import { isFieldInteractionSnapshot, NativeNavigationBridge, NavigationFreshness, parseNavigationMetadata, readNavigationSnapshot } from '../src/navigation-bridge.ts';
 
 const sha256 = 'a'.repeat(64);
@@ -76,6 +77,18 @@ test('v2 reads saved progress with the original packet size', () => {
   }
   words[11] = 1 << 29;
   assert.equal(readNavigationSnapshot(heap, 64, v2), undefined);
+  const badgePresentation = { schemaVersion: 1, assetSetId: 'draft-art', gymIds: [...TWELVE_GYM_IDS] };
+  const expanded = parseNavigationMetadata({ ...build, badgePresentation }, sha256, 16, fingerprint);
+  assert.equal(expanded.gymCount, 12);
+  assert.equal(parseNavigationMetadata({ ...build, badgePresentation: { ...badgePresentation,
+    gymIds: [...TWELVE_GYM_IDS].reverse() } }, sha256, 16, fingerprint).gymCount, undefined);
+  words[10] = (1 << 10 | 1 << 11 | 1 << 5) << 16;
+  assert.equal(readNavigationSnapshot(heap, 64, expanded), undefined); // Capture validation is independent.
+  words[11] = 1 << 28;
+  assert.equal(readNavigationSnapshot(heap, 64, v2), undefined);
+  assert.equal(readNavigationSnapshot(heap, 64, expanded).gymMask, 0xc20);
+  words[10] = 0x1000 << 16;
+  assert.equal(readNavigationSnapshot(heap, 64, expanded), undefined);
 });
 
 test('freshness requires advancement, expires frozen frames and resets on rewind/wrap/pause', () => {

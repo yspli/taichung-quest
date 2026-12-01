@@ -1,7 +1,7 @@
 import { NativeBadgeBridge, parseBadgeMetadata } from './badge-bridge';
 import type { BadgeMetadata } from './badge-bridge';
 import { pairedBadgePresentation } from './badge-view-model';
-import { badgeDesigns } from './badge-art';
+import { badgeAssetSetId, badgeDesigns } from './badge-art';
 import { createBadgeView } from './badge-view';
 import { bilingualNeighborhood } from './neighborhood-labels';
 import './style.css';
@@ -582,7 +582,8 @@ async function startGame() {
     const onboardingMetadata = parseOnboardingMetadata(metadata, romSha256, rom.length);
     encounterMetadata = parseEncounterMetadata(metadata, romSha256, rom.length);
     badgeMetadata = parseBadgeMetadata(metadata, romSha256, rom.length);
-    badgeView.setPaired(pairedBadgePresentation(metadata, romSha256, rom.length));
+    badgeView.setPaired(pairedBadgePresentation(metadata, romSha256, rom.length,
+      badgeAssetSetId, badgeDesigns.map(badge => badge.landmarkId)));
     activeRomSha256 = romSha256;
     // The game's first settings screen shows this language (the website choice, else the
     // browser's), and the player can change it there. No web picker comes first.

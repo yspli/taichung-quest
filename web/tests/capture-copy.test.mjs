@@ -85,8 +85,12 @@ test('the Boulevard guide includes encounters for every non-gym destination', ()
     assert.ok(!Object.values(markersById).some(marker => [0, 13, 22].includes(marker.captureBit)));
   }
   const hasNewXitun = newSites.some(([id]) => extraSights.some(place => place.id === id));
-  assert.equal(sights.length, (hasNewXitun ? 20 : 17) + Number(Boolean(temple)));
-  assert.equal(Object.values(markersById).filter((marker) => marker.kind === 'landmark-gym').length, 10);
+  const promoted = extraSights.filter(isGym);
+  assert.ok(promoted.length === 0 || promoted.length === 2);
+  assert.deepEqual(promoted.map(place => place.id), promoted.length ? ['green-museumbrary', 'baseball-stadium'] : []);
+  assert.equal(sights.length, (hasNewXitun ? 20 : 17) + Number(Boolean(temple)) - promoted.length);
+  assert.equal(Object.values(markersById).filter((marker) => marker.kind === 'landmark-gym').length, 10 + promoted.length);
+  assert.equal(markersById['baseball-stadium'].captureBit, 16);
   assert.ok(!Object.values(markersById).some((marker) => marker.captureBit === 27));
   if (temple) {
     const card = sights.find((place) => place.id === temple.id);

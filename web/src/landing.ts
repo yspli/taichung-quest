@@ -3,7 +3,7 @@ import { observeNeighborhoodLayout } from './neighborhood-layout';
 import landmarkCatalog from './data/landmarks.json';
 import { BOULEVARD_PREVIEW, cityGeometry as city, sightCatalog } from './preview-world';
 import './landing.css';
-import { escapeHtml } from './city-guide';
+import { escapeHtml, gymLeaderDetail } from './city-guide';
 import { getLocale, onLocaleChange, setLocale, t } from './i18n';
 import type { Locale } from './i18n';
 import { badgeArt, capturePokemon, landingMedia, landmarkArt } from './landing-assets';
@@ -12,6 +12,7 @@ import { pixelFlag } from './landing-flag';
 import { MARKS as MINIMAP_MARKS } from './minimap';
 import { districtLabelSpots, isGym, isGymOpen, localizedPlace, markerPosition, orderPlaces, placeStatus, placeWorld } from './landing-model';
 import type { LandingLandmark } from './landing-model';
+import { TWELVE_GYM_IDS } from './badge-view-model';
 import type { MapView } from './map-fold';
 
 interface LandingHost {
@@ -20,7 +21,7 @@ interface LandingHost {
   getState(): { running: boolean; starting: boolean; immersive: boolean; hasSave: boolean };
 }
 
-// Every pin on the page: the ten gyms, then the landmarks without one (temple halls and outdoor set pieces).
+// Every pin on the page: gyms first, then visitor halls and outdoor landmarks.
 const landmarks = orderPlaces([...landmarkCatalog, ...sightCatalog] as LandingLandmark[]);
 const gyms = landmarks.filter(isGym);
 const sights = landmarks.filter((place) => !isGym(place));
@@ -100,7 +101,9 @@ function renderStreets() {
 // Step 3’s City Pass uses the same stable badge IDs and original-detail masters.
 function renderPass() {
   const chinese = getLocale() === 'zh-Hant';
-  return gyms.map((place, index) => {
+  return TWELVE_GYM_IDS.flatMap((id, index) => {
+    const place = gyms.find(gym => gym.id === id);
+    if (!place) return [];
     const badge = (chinese ? place.badgeNameZh : place.badgeNameEn) ?? '';
     const label = `${number(index)} · ${badge} · ${chinese ? place.shortNameZh : place.shortNameEn}`;
     const art = badgeArt[place.id] ? `<img src="${escapeHtml(badgeArt[place.id])}" alt="" width="256" height="256">` : '';
@@ -206,7 +209,7 @@ function markup() {
             <p>${copy('The bike is yours from the start — tap B. On the first screen, pick your language and set wild Pokémon encounters and trainer encounters to Off, Low or Normal.')}</p>
           </div>
           <div class="lp-step">
-            <div class="lp-pass" id="lp-pass">${renderPass()}</div>
+            <div class="lp-pass" id="lp-pass" data-slots="${gyms.length}">${renderPass()}</div>
             <span class="lp-step-label">${copy('STEP 3')}</span>
             <h3>${copy('Fill your City Pass')}</h3>
             <p>${copy("Beat a landmark's leader to earn its stamp. Lose, and you're healed back at the plaza for another try.")}</p>
@@ -265,8 +268,9 @@ function renderDetail(id: string) {
   return `
     <div class="lp-detail-art">${facade}${team ? `<div class="lp-detail-team" role="group" aria-label="${escapeHtml(t("Leader's team"))}">${team.map((mon, slot) => monIcon(mon, slot)).join('')}</div>` : ''}</div>
     <div class="lp-detail-body" role="region" aria-labelledby="lp-detail-name" tabindex="0">
-      <div class="lp-detail-meta"><span>No. ${number(index)} · ${escapeHtml(info.district)}</span>${encounter ? `<span class="lp-detail-capture">${monIcon(encounter, 0, false)} <span>${escapeHtml(t(encounter.name))} · Lv. ${encounter.level}</span></span>` : ''}</div>
+      <div class="lp-detail-meta${place.gymPresentation ? ' is-expansion' : ''}"><span>No. ${number(index)} · ${escapeHtml(info.district)}</span>${encounter ? `<span class="lp-detail-capture">${monIcon(encounter, 0, false)} <span>${escapeHtml(t(encounter.name))} · Lv. ${encounter.level}</span></span>` : ''}</div>
       <div class="lp-detail-names"><h3 class="lp-display" id="lp-detail-name">${escapeHtml(info.name)}</h3><span>${escapeHtml(info.otherName)}</span></div>
+      ${gymLeaderDetail(place, info.leader)}
       <p class="lp-detail-text">${escapeHtml(info.description)}</p>
       ${info.url ? `<div class="lp-visit-link"><a href="${escapeHtml(info.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(info.visitLabel)} <span aria-hidden="true">↗</span></a></div>` : ''}
     </div>`;

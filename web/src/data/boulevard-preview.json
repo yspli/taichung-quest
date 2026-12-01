@@ -2616,8 +2616,56 @@
       "parentNativeKey": "43:60",
       "parentMarkerId": "shen-ji-new-village",
       "parentEntranceWorld": [
-        196,
+        195,
         163
+      ],
+      "indoorLabel": {
+        "en": "Indoors",
+        "zh": "室內"
+      }
+    },
+    "43:80": {
+      "nativeKey": "43:80",
+      "group": 43,
+      "number": 80,
+      "packedMapId": 11088,
+      "mapId": "MAP_TAICHUNG_GREEN_MUSEUMBRARY_GYM",
+      "nativeMapName": "TaichungGreenMuseumbrary_Gym",
+      "layoutId": "LAYOUT_TAICHUNG_GYM_GREEN_MUSEUMBRARY",
+      "width": 19,
+      "height": 13,
+      "registration": "registered-source",
+      "kind": "interior",
+      "projection": "parent-entrance",
+      "parentNativeKey": "43:33",
+      "parentMarkerId": "green-museumbrary",
+      "parentEntranceWorld": [
+        58,
+        21
+      ],
+      "indoorLabel": {
+        "en": "Indoors",
+        "zh": "室內"
+      }
+    },
+    "43:81": {
+      "nativeKey": "43:81",
+      "group": 43,
+      "number": 81,
+      "packedMapId": 11089,
+      "mapId": "MAP_TAICHUNG_INTERCONTINENTAL_BALLPARK_GYM",
+      "nativeMapName": "TaichungIntercontinentalBallpark_Gym",
+      "layoutId": "LAYOUT_TAICHUNG_GYM_INTERCONTINENTAL_BALLPARK",
+      "width": 17,
+      "height": 13,
+      "registration": "registered-source",
+      "kind": "interior",
+      "projection": "parent-entrance",
+      "parentNativeKey": "43:53",
+      "parentMarkerId": "baseball-stadium",
+      "parentEntranceWorld": [
+        142,
+        37
       ],
       "indoorLabel": {
         "en": "Indoors",
@@ -2919,11 +2967,11 @@
       },
       "kind": "landmark",
       "world": [
-        196,
+        195,
         163
       ],
       "localEntrance": [
-        29,
+        28,
         11
       ],
       "exteriorMapId": "MAP_TAICHUNG_BLVD_SHEN_JI_NEW_VILLAGE",
@@ -3258,17 +3306,18 @@
         "en": "Green Museumbrary",
         "zh": "臺中綠美圖"
       },
-      "kind": "landmark",
+      "kind": "landmark-gym",
       "world": [
-        56,
-        22
+        58,
+        21
       ],
       "localEntrance": [
-        15,
-        14
+        17,
+        13
       ],
       "exteriorMapId": "MAP_TAICHUNG_BLVD_GREEN_MUSEUMBRARY",
       "exteriorNativeKey": "43:33",
+      "gymMapId": "MAP_TAICHUNG_GREEN_MUSEUMBRARY_GYM",
       "captureBit": 10,
       "captureInteraction": {
         "script": "TaichungBoulevard_Sign_GreenMuseumbrary",
@@ -3289,17 +3338,18 @@
         "en": "Intercontinental Ballpark",
         "zh": "洲際棒球場"
       },
-      "kind": "landmark",
+      "kind": "landmark-gym",
       "world": [
-        143,
-        38
+        142,
+        37
       ],
       "localEntrance": [
-        6,
-        12
+        5,
+        11
       ],
       "exteriorMapId": "MAP_TAICHUNG_BLVD_BEITUN_B_5",
       "exteriorNativeKey": "43:53",
+      "gymMapId": "MAP_TAICHUNG_INTERCONTINENTAL_BALLPARK_GYM",
       "captureBit": 16,
       "captureInteraction": {
         "script": "TaichungBoulevard_Sign_Ballpark",
@@ -4735,14 +4785,20 @@
       "districtZh": "中央公園 · 水湳",
       "category": "Museum and library",
       "categoryZh": "美術館與圖書館",
-      "kind": "sight",
-      "gymStatus": "not-a-gym",
+      "kind": "gym",
+      "gymStatus": "playable",
       "playable": true,
       "description": "The Green Museumbrary brings the Taichung Art Museum and the city’s public library together at the north end of Central Park. SANAA and Taiwan’s Ricky Liu & Associates designed eight linked volumes wrapped in silvery metal mesh. Parts of the complex rise above the ground to make shaded plazas where the park paths meet the building. The galleries, reading rooms and rooftop garden offer different views of the park.",
       "descriptionZh": "臺中綠美圖位於中央公園北端，結合臺中市立美術館與臺中市立圖書館。日本 SANAA 與臺灣的劉培森建築師事務所共同設計了八座彼此相連的量體，外側覆以銀白色金屬網。部分空間抬高，讓公園步道接上底下的遮蔭廣場。從展廳、閱讀空間到屋頂花園，都能看到公園不同的面貌。",
       "officialUrl": "https://www.tcam.museum/en/field-intro",
       "officialUrlZh": "https://www.tcam.museum/zh/field-intro",
-      "officialSourceTitle": "Taichung Art Museum"
+      "officialSourceTitle": "Taichung Art Museum",
+      "badgeNameEn": "Canopy Badge",
+      "badgeNameZh": "綠葉徽章",
+      "gymPresentation": true,
+      "gymLeaderEn": "Shuwen",
+      "gymLeaderZh": "書文",
+      "landmarkHallRef": "MAP_TAICHUNG_GREEN_MUSEUMBRARY_GYM"
     },
     {
       "id": "baseball-stadium",
@@ -4757,14 +4813,20 @@
       "districtZh": "北屯",
       "category": "Baseball stadium",
       "categoryZh": "棒球場",
-      "kind": "sight",
-      "gymStatus": "not-a-gym",
+      "kind": "gym",
+      "gymStatus": "playable",
       "playable": true,
       "description": "Taichung Intercontinental Ballpark opened in Beitun in 2006, and its first major event was the Intercontinental Cup. The stadium sits at the junction of Chongde and Huanzhong roads. Its broad stands look across the diamond, and the curved roof borrows its shape from the stitches on a baseball. The ballpark has hosted international games ever since and remains a fixture of Taiwan’s baseball scene.",
       "descriptionZh": "臺中洲際棒球場位在北屯崇德路與環中路口，於二〇〇六年完工，首場大型賽事便是洲際盃棒球賽。寬敞的看台望向球場，弧形屋頂的設計則取自棒球的縫線。從啟用以來，這裡陸續迎來多場國際比賽，也是臺灣棒球迷熟悉的場地。",
       "officialUrl": "https://travel.taichung.gov.tw/en/attractions/intro/1109",
       "officialUrlZh": "https://travel.taichung.gov.tw/zh-tw/Attractions/Intro/149/",
-      "officialSourceTitle": "Taichung Tourism and Travel Bureau"
+      "officialSourceTitle": "Taichung Tourism and Travel Bureau",
+      "badgeNameEn": "Diamond Badge",
+      "badgeNameZh": "球場徽章",
+      "gymPresentation": true,
+      "gymLeaderEn": "Coach Hongyu",
+      "gymLeaderZh": "宏宇教練",
+      "landmarkHallRef": "MAP_TAICHUNG_INTERCONTINENTAL_BALLPARK_GYM"
     },
     {
       "id": "folklore-park",
@@ -4908,7 +4970,7 @@
     }
   ],
   "sourceSha256": {
-    "compiledMapReport": "01f84bbcb1c2387428fd4879a38f6274205e4d95ebb489c3e2795fd5721afb31",
+    "compiledMapReport": "b228cd9b8f7162bdaf1c36405353d0c27109b1260948fc736bb2cbe2aed9ad81",
     "fill": "22d9c6695e21ab7419ccafe55d86e4833df8a5e394aee84133d4a1cd6b5849f6",
     "mapBook": "265d64cf1b47a26d412626301a6f1e542f3a19bcd89ec0084e6f08022a713b4d",
     "coolAlleyPaving": "4a216db0027306e406e3a9da833ae132f3650675f72991d62d6f7a6a062d0574",
@@ -4926,5 +4988,5 @@
     "landmarkSignPlan": "2fb0f4481091ce2b51c2e63e80a19020b7b4a2317130abf0c7d376d68fae2293",
     "namedXitunBindings": "a421378b20de3e224b25aeb0c1af057c0dee989c32f477a0ef95cc9160bdba2c"
   },
-  "geometryFingerprintSha256": "c1a01ed46de5a3df8d1d0bd039a027f272b519834e47aec8719e333324303da0"
+  "geometryFingerprintSha256": "95bcf0361a06ae8096efe3e7e53fced02853ff68b1ad7477d29b5acf946a3455"
 }
